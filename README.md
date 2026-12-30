@@ -13,7 +13,7 @@ L’application Expo remplace le parcours image-only par des écrans React Nativ
 - Formulaires inscription et connexion avec validation basique en local.
 - Dashboard, navigation par onglets et profil.
 - Formules Standard / Premium, comparaison et choix de durée.
-- Création de déclaration : destinataire, numéro, format modèle et message, puis écran brouillon.
+- Création de déclaration : destinataire, numéro, format modèle et message, puis écran brouillon.\n- Écrans Premium dédiés My Invitation, My Surprise et CRUSH Coach avec champs et actions locales.
 
 ## Limites d’intégration à traiter
 Les formulaires d’authentification et actions de déclaration sont actuellement locaux/simulés. Aucun serveur ni base de données, OTP SMS, paiement, WhatsApp/SMS de livraison, stockage persistant ou réception des réponses n’est connecté. Les durées et prix affichés restent des hypothèses de configuration. Les écrans doivent encore être affinés en comparant individuellement aux exports et les modules Premium (My Invitation, My Surprise, CRUSH Coach), notifications, gestion complète d’abonnement et localisation sont à approfondir.
