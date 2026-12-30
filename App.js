@@ -11,6 +11,7 @@ const copy={
 export default function App(){
  const [page,setPage]=useState('splash'),[stack,setStack]=useState([]),[lang,setLang]=useState('fr'),[tab,setTab]=useState('home');
  const [name,setName]=useState(''),[phone,setPhone]=useState(''),[password,setPassword]=useState(''),[recipient,setRecipient]=useState(''),[message,setMessage]=useState(''),[tier,setTier]=useState('Standard'),[template,setTemplate]=useState('Un message simple'),[notice,setNotice]=useState('');
+ const [durationChoice,setDurationChoice]=useState('Weekly'),[invitationDate,setInvitationDate]=useState(''),[surpriseDetail,setSurpriseDetail]=useState(''),[coachPrompt,setCoachPrompt]=useState('');
  const t=copy[lang];
  const go=(p)=>{setStack(s=>[...s,page]);setPage(p);setNotice('');};
  const back=()=>{setStack(s=>{if(s.length){setPage(s[s.length-1]);return s.slice(0,-1)}setPage('home');return s});return true};
