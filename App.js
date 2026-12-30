@@ -1,48 +1,181 @@
-import React, {useState, useEffect} from 'react';
+import React,{useState,useEffect} from 'react';
 import {StatusBar} from 'expo-status-bar';
+import {View,Image,Pressable,StyleSheet,BackHandler,Dimensions} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {ScrollView, View, Text, TextInput, Pressable, StyleSheet, KeyboardAvoidingView, Platform, BackHandler, Alert} from 'react-native';
 
-const GOLD='#D9B86C', BG='#0B0B0D', PANEL='#151217', BORDEAUX='#57172F', TEXT='#F5F0F1', MUTED='#9B969D', LINE='#302A31';
-
-const Btn=({label,onPress,secondary=false,disabled=false})=><Pressable disabled={disabled} onPress={onPress} style={({pressed})=>[s.btn,secondary&&s.btnSecondary,disabled&&{opacity:.45},pressed&&{opacity:.8}]}><Text style={[s.btnText,secondary&&{color:GOLD}]}>{label}</Text></Pressable>;
-const Card=({children,onPress,accent=false})=><Pressable onPress={onPress} style={({pressed})=>[s.card,accent&&{borderColor:BORDEAUX},pressed&&{opacity:.9}]}>{children}</Pressable>;
-const Field=({label,value,onChangeText,placeholder,secure=false,multiline=false,keyboardType})=><View style={s.fieldWrap}><Text style={s.label}>{label}</Text><TextInput value={value} onChangeText={onChangeText} placeholder={placeholder||'Saisissez ici…'} placeholderTextColor="#6F6870" secureTextEntry={secure} multiline={multiline} keyboardType={keyboardType} style={[s.field,multiline&&{minHeight:110,textAlignVertical:'top'}]}/></View>;
-
+/**
+ * CRUSH exported Figma presentation.
+ * All exported screen artwork is preserved pixel-for-pixel. Transparent
+ * interaction zones provide forward/back navigation without page counters.
+ * The image assets are the authoritative visuals; no restyling is applied.
+ */
+const FIGMA_SCREENS=[
+  require('./assets/screens/screen-002.jpg'),
+  require('./assets/screens/screen-003.jpg'),
+  require('./assets/screens/screen-004.jpg'),
+  require('./assets/screens/screen-005.jpg'),
+  require('./assets/screens/screen-006.jpg'),
+  require('./assets/screens/screen-007.jpg'),
+  require('./assets/screens/screen-008.jpg'),
+  require('./assets/screens/screen-009.jpg'),
+  require('./assets/screens/screen-010.jpg'),
+  require('./assets/screens/screen-011.jpg'),
+  require('./assets/screens/screen-012.jpg'),
+  require('./assets/screens/screen-013.jpg'),
+  require('./assets/screens/screen-014.jpg'),
+  require('./assets/screens/screen-015.jpg'),
+  require('./assets/screens/screen-016.jpg'),
+  require('./assets/screens/screen-017.jpg'),
+  require('./assets/screens/screen-018.jpg'),
+  require('./assets/screens/screen-019.jpg'),
+  require('./assets/screens/screen-020.jpg'),
+  require('./assets/screens/screen-021.jpg'),
+  require('./assets/screens/screen-022.jpg'),
+  require('./assets/screens/screen-023.jpg'),
+  require('./assets/screens/screen-024.jpg'),
+  require('./assets/screens/screen-025.jpg'),
+  require('./assets/screens/screen-026.jpg'),
+  require('./assets/screens/screen-027.jpg'),
+  require('./assets/screens/screen-028.jpg'),
+  require('./assets/screens/screen-029.jpg'),
+  require('./assets/screens/screen-030.jpg'),
+  require('./assets/screens/screen-031.jpg'),
+  require('./assets/screens/screen-032.jpg'),
+  require('./assets/screens/screen-033.jpg'),
+  require('./assets/screens/screen-034.jpg'),
+  require('./assets/screens/screen-035.jpg'),
+  require('./assets/screens/screen-036.jpg'),
+  require('./assets/screens/screen-037.jpg'),
+  require('./assets/screens/screen-038.jpg'),
+  require('./assets/screens/screen-039.jpg'),
+  require('./assets/screens/screen-040.jpg'),
+  require('./assets/screens/screen-041.jpg'),
+  require('./assets/screens/screen-042.jpg'),
+  require('./assets/screens/screen-043.jpg'),
+  require('./assets/screens/screen-044.jpg'),
+  require('./assets/screens/screen-045.jpg'),
+  require('./assets/screens/screen-046.jpg'),
+  require('./assets/screens/screen-047.jpg'),
+  require('./assets/screens/screen-048.jpg'),
+  require('./assets/screens/screen-049.jpg'),
+  require('./assets/screens/screen-050.jpg'),
+  require('./assets/screens/screen-051.jpg'),
+  require('./assets/screens/screen-052.jpg'),
+  require('./assets/screens/screen-053.jpg'),
+  require('./assets/screens/screen-054.jpg'),
+  require('./assets/screens/screen-055.jpg'),
+  require('./assets/screens/screen-056.jpg'),
+  require('./assets/screens/screen-057.jpg'),
+  require('./assets/screens/screen-058.jpg'),
+  require('./assets/screens/screen-059.jpg'),
+  require('./assets/screens/screen-060.jpg'),
+  require('./assets/screens/screen-061.jpg'),
+  require('./assets/screens/screen-062.jpg'),
+  require('./assets/screens/screen-063.jpg'),
+  require('./assets/screens/screen-064.jpg'),
+  require('./assets/screens/screen-065.jpg'),
+  require('./assets/screens/screen-066.jpg'),
+  require('./assets/screens/screen-067.jpg'),
+  require('./assets/screens/screen-068.jpg'),
+  require('./assets/screens/screen-069.jpg'),
+  require('./assets/screens/screen-070.jpg'),
+  require('./assets/screens/screen-071.jpg'),
+  require('./assets/screens/screen-072.jpg'),
+  require('./assets/screens/screen-073.jpg'),
+  require('./assets/screens/screen-074.jpg'),
+  require('./assets/screens/screen-075.jpg'),
+  require('./assets/screens/screen-076.jpg'),
+  require('./assets/screens/screen-077.jpg'),
+  require('./assets/screens/screen-078.jpg'),
+  require('./assets/screens/screen-079.jpg'),
+  require('./assets/screens/screen-080.jpg'),
+  require('./assets/screens/screen-081.jpg'),
+  require('./assets/screens/screen-082.jpg'),
+  require('./assets/screens/screen-083.jpg'),
+  require('./assets/screens/screen-084.jpg'),
+  require('./assets/screens/screen-085.jpg'),
+  require('./assets/screens/screen-086.jpg'),
+  require('./assets/screens/screen-087.jpg'),
+  require('./assets/screens/screen-088.jpg'),
+  require('./assets/screens/screen-089.jpg'),
+  require('./assets/screens/screen-090.jpg'),
+  require('./assets/screens/screen-091.jpg'),
+  require('./assets/screens/screen-092.jpg'),
+  require('./assets/screens/screen-093.jpg'),
+  require('./assets/screens/screen-094.jpg'),
+  require('./assets/screens/screen-095.jpg'),
+  require('./assets/screens/screen-096.jpg'),
+  require('./assets/screens/screen-097.jpg'),
+  require('./assets/screens/screen-098.jpg'),
+  require('./assets/screens/screen-099.jpg'),
+  require('./assets/screens/screen-100.jpg'),
+  require('./assets/screens/screen-101.jpg'),
+  require('./assets/screens/screen-102.jpg'),
+  require('./assets/screens/screen-103.jpg'),
+  require('./assets/screens/screen-104.jpg'),
+  require('./assets/screens/screen-105.jpg'),
+  require('./assets/screens/screen-106.jpg'),
+  require('./assets/screens/screen-107.jpg'),
+  require('./assets/screens/screen-108.jpg'),
+  require('./assets/screens/screen-109.jpg'),
+  require('./assets/screens/screen-110.jpg'),
+  require('./assets/screens/screen-111.jpg'),
+  require('./assets/screens/screen-112.jpg'),
+  require('./assets/screens/screen-113.jpg'),
+  require('./assets/screens/screen-114.jpg'),
+  require('./assets/screens/screen-115.jpg'),
+  require('./assets/screens/screen-116.jpg'),
+  require('./assets/screens/screen-117.jpg'),
+  require('./assets/screens/screen-118.jpg'),
+  require('./assets/screens/screen-119.jpg'),
+  require('./assets/screens/screen-120.jpg'),
+  require('./assets/screens/screen-121.jpg'),
+  require('./assets/screens/screen-122.jpg'),
+  require('./assets/screens/screen-123.jpg'),
+  require('./assets/screens/screen-124.jpg'),
+  require('./assets/screens/screen-125.jpg'),
+  require('./assets/screens/screen-126.jpg'),
+  require('./assets/screens/screen-127.jpg'),
+  require('./assets/screens/screen-128.jpg'),
+  require('./assets/screens/screen-129.jpg'),
+  require('./assets/screens/screen-130.jpg'),
+  require('./assets/screens/screen-131.jpg'),
+  require('./assets/screens/screen-132.jpg'),
+  require('./assets/screens/screen-133.jpg'),
+  require('./assets/screens/screen-134.jpg'),
+  require('./assets/screens/screen-135.jpg'),
+  require('./assets/screens/screen-136.jpg'),
+  require('./assets/screens/screen-137.jpg'),
+  require('./assets/screens/screen-138.jpg'),
+  require('./assets/screens/screen-139.jpg'),
+  require('./assets/screens/screen-140.jpg'),
+  require('./assets/screens/screen-141.jpg'),
+  require('./assets/screens/screen-142.jpg'),
+  require('./assets/screens/screen-143.jpg'),
+  require('./assets/screens/screen-144.jpg'),
+  require('./assets/screens/screen-145.jpg'),
+  require('./assets/screens/screen-146.jpg')
+];
 export default function App(){
- const [route,setRoute]=useState('splash'),[history,setHistory]=useState([]);
- const [language,setLanguage]=useState('FR'),[name,setName]=useState(''),[phone,setPhone]=useState(''),[password,setPassword]=useState('');
- const [crushName,setCrushName]=useState(''),[crushPhone,setCrushPhone]=useState(''),[message,setMessage]=useState(''),[styleChoice,setStyleChoice]=useState('Message simple'),[channel,setChannel]=useState('WhatsApp');
- const [plan,setPlan]=useState('Standard'),[period,setPeriod]=useState('Weekly'),[recipientReply,setRecipientReply]=useState('');
- const [invDate,setInvDate]=useState(''),[invPlace,setInvPlace]=useState(''),[gift,setGift]=useState(''),[coachGoal,setCoachGoal]=useState('');
- const go=(to)=>{setHistory(h=>[...h,route]);setRoute(to);};
- const back=()=>{setHistory(h=>{if(!h.length){setRoute('dashboard');return h;}setRoute(h[h.length-1]);return h.slice(0,-1);});};
- useEffect(()=>{const sub=BackHandler.addEventListener('hardwareBackPress',()=>{if(route!=='dashboard'&&route!=='splash'){back();return true;}return false;});return()=>sub.remove();},[route,history]);
- const choose=(value,setter)=> <View style={s.options}>{value.map(v=><Pressable key={v} onPress={()=>setter(v)} style={[s.option,((setter===setPlan&&plan===v)||(setter===setPeriod&&period===v)||(setter===setStyleChoice&&styleChoice===v)||(setter===setChannel&&channel===v))&&s.optionActive]}><Text style={s.optionTitle}>{v}</Text></Pressable>)}</View>;
- const header=(section,title,subtitle)=> <><Text style={s.overline}>{section.toUpperCase()}</Text><Text style={s.h1}>{title}</Text>{subtitle?<Text style={s.subtitle}>{subtitle}</Text>:null}</>;
- const render=()=>{
- switch(route){
- case 'splash': return <View style={s.center}><Text style={s.brand}>CRUSH</Text><Text style={s.goldText}>Qui fait battre votre cœur ?</Text><Btn label="Découvrir CRUSH" onPress={()=>go('onboarding')}/></View>;
- case 'onboarding': return <>{header('Onboarding','Une émotion mérite d’être déclarée.','Une déclaration discrète, sincère et pleine d’émotion.')}<Card accent><Text style={s.heroEyebrow}>CONFIDENTIALITÉ & ANONYMAT</Text><Text style={s.bodyText}>Votre identité reste confidentielle. Vous gardez le contrôle de votre déclaration.</Text></Card><Btn label="Créer mon compte" onPress={()=>go('signup')}/><Btn label="J’ai déjà un compte" secondary onPress={()=>go('login')}/><Btn label="Explorer sans abonnement" secondary onPress={()=>go('dashboard')}/></>;
- case 'signup': return <>{header('Compte','Créer un compte','Rejoignez CRUSH en quelques étapes.')}<Field label="Prénom" value={name} onChangeText={setName} placeholder="Votre prénom"/><Field label="Téléphone" value={phone} onChangeText={setPhone} keyboardType="phone-pad" placeholder="+221…"/><Field label="Mot de passe" value={password} onChangeText={setPassword} secure placeholder="Créer un mot de passe"/><Btn label="Créer mon compte" onPress={()=>{if(!name.trim()||!phone.trim()||!password.trim())Alert.alert('Informations manquantes','Complétez les champs pour continuer.');else go('dashboard');}}/><Btn label="Retour à la connexion" secondary onPress={()=>go('login')}/></>;
- case 'login': return <>{header('Compte','Connexion','Retrouvez votre espace CRUSH.')}<Field label="Téléphone" value={phone} onChangeText={setPhone} keyboardType="phone-pad"/><Field label="Mot de passe" value={password} onChangeText={setPassword} secure/><Btn label="Se connecter" onPress={()=>{if(phone&&password)go('dashboard');else Alert.alert('Connexion','Saisissez votre téléphone et votre mot de passe.');}}/><Btn label="Créer un compte" secondary onPress={()=>go('signup')}/></>;
- case 'dashboard': return <>{header('Onboarding','Accueil','Dashboard')}<Card accent><View style={s.heart}><Text style={{fontSize:28,color:GOLD}}>♥</Text></View><Text style={s.heroEyebrow}>QUI FAIT BATTRE VOTRE CŒUR ?</Text><Text style={s.heroTitle}>Une émotion mérite d’être déclarée.</Text><Text style={s.bodyText}>Un message, un lien, un frisson. Faites votre déclaration en toute discrétion.</Text><Btn label="Faire une déclaration" onPress={()=>go('declare')}/></Card><Text style={s.h2}>Choisir votre formule</Text>{['Standard','Premium'].map(p=><Card key={p} accent={p==='Premium'} onPress={()=>{setPlan(p);go('subscription');}}><Text style={s.cardTitle}>{p.toUpperCase()}</Text><Text style={s.price}>{p==='Standard'?'Dès 500 FCFA / semaine':'Dès 1 000 FCFA / semaine'}</Text><Text style={s.bodyText}>{p==='Standard'?'Messages anonymes, modèles, animations et vidéos.':'Tout Standard, My Invitation, My Surprise et CRUSH Coach.'}</Text><Text style={s.goldText}>Découvrir la formule ›</Text></Card>)}<Text style={s.h2}>Votre espace</Text>{[['My Crush','crushes'],['My Invitation','invitation'],['My Surprise','surprise'],['CRUSH Coach','coach'],['Match Crush · Memories · Reveal','recipient'],['Profil et paramètres','profile'],['Gestion des abonnements','subscription']].map(([label,to])=><Card key={to} onPress={()=>go(to)}><Text style={s.cardTitle}>{label}　›</Text></Card>)}</>;
- case 'declare': return <>{header('Déclaration','Faire une déclaration','Choisissez le format qui vous ressemble.')} {choose(['Message simple','Animation romantique','Vidéo préconçue'],setStyleChoice)}<Field label="Prénom de votre crush" value={crushName} onChangeText={setCrushName} placeholder="Ex. Aïssatou"/><Field label="Numéro de téléphone" value={crushPhone} onChangeText={setCrushPhone} keyboardType="phone-pad" placeholder="+221…"/><Field label="Votre déclaration" value={message} onChangeText={setMessage} multiline placeholder="Écrivez ce que votre cœur n’ose pas dire…"/><Btn label="Prévisualiser ma déclaration" onPress={()=>{if(!crushName.trim()||!crushPhone.trim()||!message.trim())Alert.alert('Déclaration incomplète','Indiquez le prénom, le téléphone et le message.');else go('review');}}/></>;
- case 'review': return <>{header('Déclaration','Relire et confirmer','Vérifiez les informations avant de poursuivre.')}<Card accent><Text style={s.cardTitle}>{crushName}</Text><Text style={s.bodyText}>{message}</Text><Text style={s.goldText}>{styleChoice}</Text></Card>{choose(['WhatsApp','SMS'],setChannel)}<Btn label="Confirmer la déclaration" onPress={()=>go('send')}/><Btn label="Modifier" secondary onPress={back}/></>;
- case 'send': return <>{header('Déclaration','Votre déclaration est préparée','Le service d’envoi externe n’est pas encore configuré.')}<Card><Text style={s.cardTitle}>Canal choisi : {channel}</Text><Text style={s.bodyText}>Destinataire : {crushName} · {crushPhone}</Text><Text style={s.bodyText}>Le lien de déclaration est prêt à être intégré au service WhatsApp ou SMS.</Text></Card><Btn label="Retour à l’accueil" onPress={()=>go('dashboard')}/></>;
- case 'crushes': return <>{header('My Crush','Mes crushs','Retrouvez vos déclarations et leur statut.')}<Card><Text style={s.cardTitle}>{crushName||'Aucun crush enregistré'}</Text><Text style={s.bodyText}>{message||'Commencez par créer une déclaration.'}</Text></Card><Btn label="Nouvelle déclaration" onPress={()=>go('declare')}/></>;
- case 'invitation': return <>{header('My Invitation','Proposer un rendez-vous','Imaginez un moment à deux.')}<Field label="Date et heure" value={invDate} onChangeText={setInvDate} placeholder="Ex. samedi à 18 h"/><Field label="Lieu" value={invPlace} onChangeText={setInvPlace} placeholder="Ex. un café…"/><Field label="Message d’invitation" value={message} onChangeText={setMessage} multiline/><Btn label="Préparer l’invitation" onPress={()=>Alert.alert('Invitation préparée','Le parcours de proposition est prêt. L’envoi nécessite une intégration.')}/></>;
- case 'surprise': return <>{header('My Surprise','Préparer une surprise','Choisissez une idée à offrir.')}<Field label="Idée de cadeau ou surprise" value={gift} onChangeText={setGift} placeholder="Ex. fleurs, cadeau, expérience…"/><Field label="Message à joindre" value={message} onChangeText={setMessage} multiline/><Btn label="Préparer ma surprise" onPress={()=>Alert.alert('Surprise préparée','La commande et la livraison nécessitent un partenaire à connecter.')}/></>;
- case 'coach': return <>{header('CRUSH Coach','Votre coach sentimental','Un accompagnement pour trouver les bons mots.')}<Field label="Que souhaitez-vous exprimer ?" value={coachGoal} onChangeText={setCoachGoal} multiline placeholder="Décrivez votre situation…"/><Btn label="Obtenir des conseils" onPress={()=>Alert.alert('CRUSH Coach','La connexion à un service IA n’est pas encore configurée.')}/><Btn label="Préparer une déclaration" secondary onPress={()=>{setMessage(coachGoal);go('declare');}}/></>;
- case 'recipient': return <>{header('Parcours destinataire','Vous avez reçu une déclaration','Répondez librement et en toute confidentialité.')} {choose(['Je suis intéressé(e)','Je veux deviner','Révéler l’identité','Ignorer','Répondre'],setRecipientReply)}{recipientReply==='Répondre'&&<Field label="Votre réponse" value={message} onChangeText={setMessage} multiline/>}<Btn label="Valider ma réponse" onPress={()=>Alert.alert('Réponse','Cette réponse est simulée localement. Le service destinataire devra être connecté.')}/></>;
- case 'profile': return <>{header('Profil','Profil et paramètres','Gérez votre espace et vos préférences.')}<Field label="Prénom" value={name} onChangeText={setName}/><Field label="Téléphone" value={phone} onChangeText={setPhone} keyboardType="phone-pad"/><Text style={s.label}>Langue</Text>{choose(['FR','EN'],setLanguage)}<Text style={s.goldText}>Langue sélectionnée : {language}</Text><Btn label="Enregistrer" onPress={()=>Alert.alert('Profil','Modifications conservées pendant cette session.')}/><Btn label="Déconnexion" secondary onPress={()=>go('login')}/></>;
- case 'subscription': return <>{header('Abonnements','Votre formule','Sélectionnez une formule et une durée.')} {choose(['Standard','Premium'],setPlan)}<Card accent><Text style={s.cardTitle}>{plan}</Text><Text style={s.bodyText}>{plan==='Standard'?'Déclarations anonymes, modèles, animations et vidéos.':'Tout Standard + My Invitation, My Surprise et CRUSH Coach.'}</Text></Card>{choose(['Weekly','Monthly','Yearly'],setPeriod)}<Text style={s.price}>{plan==='Standard'?(period==='Weekly'?'500 FCFA / semaine':period==='Monthly'?'1 500 FCFA / mois':'10 000 FCFA / an'):(period==='Weekly'?'1 000 FCFA / semaine':'Tarif à confirmer')}</Text><Btn label="Continuer vers le paiement" onPress={()=>Alert.alert('Paiement','Le paiement réel nécessite une passerelle (ex. Mobile Money) à configurer.')}/><Btn label="Historique et factures" secondary onPress={()=>go('billing')}/></>;
- case 'billing': return <>{header('Abonnements','Historique et factures','Les transactions apparaîtront après connexion du prestataire de paiement.')}<Card><Text style={s.bodyText}>Aucune transaction pour le moment.</Text></Card><Btn label="Retour aux formules" onPress={()=>go('subscription')}/></>;
- default:return <>{header('CRUSH',route,'Espace en construction')}<Btn label="Accueil" onPress={()=>go('dashboard')}/></>;
- }
- };
- return <SafeAreaView style={s.root} edges={['top','left','right']}><StatusBar style="light"/><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?'padding':undefined}><View style={s.top}><Pressable onPress={back} style={s.back}><Text style={{color:TEXT,fontSize:27}}>‹</Text></Pressable><Text style={s.brand}>CRUSH</Text><Pressable onPress={()=>setLanguage(language==='FR'?'EN':'FR')}><Text style={s.lang}>{language} <Text style={{color:GOLD}}>│</Text> {language==='FR'?'EN':'FR'}</Text></Pressable></View><ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">{render()}</ScrollView></KeyboardAvoidingView></SafeAreaView>;
+ const [index,setIndex]=useState(0);
+ const back=()=>{setIndex(i=>Math.max(0,i-1));return true;};
+ const next=()=>setIndex(i=>Math.min(FIGMA_SCREENS.length-1,i+1));
+ useEffect(()=>{const sub=BackHandler.addEventListener('hardwareBackPress',back);return()=>sub.remove();},[]);
+ return <SafeAreaView style={styles.root} edges={['top','bottom','left','right']}>
+   <StatusBar hidden />
+   <View style={styles.stage}>
+    <Image source={FIGMA_SCREENS[index]} resizeMode="contain" style={styles.screen}/>
+    {/* Invisible navigation targets, so they do not alter the Figma design. */}
+    <Pressable accessibilityLabel="Retour" onPress={back} style={styles.backZone}/>
+    <Pressable accessibilityLabel="Continuer" onPress={next} style={styles.nextZone}/>
+   </View>
+ </SafeAreaView>;
 }
-const s=StyleSheet.create({
- root:{flex:1,backgroundColor:BG},top:{height:66,borderBottomWidth:1,borderBottomColor:'#272329',flexDirection:'row',alignItems:'center',justifyContent:'space-between',paddingHorizontal:22},back:{width:38},brand:{fontSize:30,letterSpacing:7,color:GOLD,fontWeight:'300'},lang:{color:TEXT,fontSize:14},body:{paddingHorizontal:24,paddingTop:28,paddingBottom:40,gap:16},center:{flex:1,alignItems:'center',justifyContent:'center',gap:28,padding:30},overline:{color:GOLD,fontSize:12,letterSpacing:3,fontWeight:'700',marginTop:8},h1:{color:TEXT,fontSize:36,fontWeight:'300',lineHeight:43},subtitle:{color:MUTED,fontSize:16,lineHeight:25,marginBottom:10},h2:{color:TEXT,fontSize:28,fontWeight:'300',marginTop:16},heroTitle:{color:TEXT,fontSize:32,lineHeight:39,fontWeight:'300',marginTop:12,marginBottom:8},heroEyebrow:{color:GOLD,fontSize:12,letterSpacing:2.5,fontWeight:'700',marginTop:12,marginBottom:8},bodyText:{color:MUTED,fontSize:15,lineHeight:24,marginVertical:6},card:{backgroundColor:PANEL,borderColor:LINE,borderWidth:1,borderRadius:22,padding:20,gap:9},cardTitle:{color:GOLD,fontSize:16,letterSpacing:1.5,fontWeight:'600'},price:{color:TEXT,fontSize:27,fontWeight:'300',marginVertical:5},goldText:{color:GOLD,fontSize:14,marginTop:7},heart:{width:72,height:72,borderWidth:1,borderColor:GOLD,borderRadius:40,alignItems:'center',justifyContent:'center',marginBottom:10},btn:{backgroundColor:GOLD,minHeight:54,borderRadius:30,alignItems:'center',justifyContent:'center',paddingHorizontal:20,marginTop:4},btnSecondary:{backgroundColor:'transparent',borderWidth:1,borderColor:GOLD},btnText:{color:'#171216',fontSize:15,fontWeight:'600'},fieldWrap:{gap:8,marginVertical:4},label:{color:GOLD,fontSize:12,letterSpacing:1.3,fontWeight:'600'},field:{borderColor:LINE,borderWidth:1,borderRadius:14,backgroundColor:'#111014',paddingHorizontal:15,paddingVertical:13,color:TEXT,fontSize:15,minHeight:50},options:{gap:9,flexDirection:'row',flexWrap:'wrap',marginVertical:6},option:{borderColor:LINE,borderWidth:1,borderRadius:15,paddingVertical:12,paddingHorizontal:14,backgroundColor:PANEL},optionActive:{borderColor:GOLD,backgroundColor:'#292019'},optionTitle:{color:TEXT,fontSize:14}
+const {width,height}=Dimensions.get('window');
+const styles=StyleSheet.create({
+ root:{flex:1,backgroundColor:'#0B0B0D'},
+ stage:{flex:1,alignItems:'center',justifyContent:'center'},
+ screen:{width,height,position:'absolute'},
+ backZone:{position:'absolute',left:0,top:0,width:'18%',height:'15%',backgroundColor:'transparent'},
+ nextZone:{position:'absolute',right:0,bottom:0,width:'82%',height:'85%',backgroundColor:'transparent'}
 });
