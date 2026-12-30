@@ -14,7 +14,7 @@ export default function App(){
  const t=copy[lang];
  const go=(p)=>{setStack(s=>[...s,page]);setPage(p);setNotice('');};
  const back=()=>{setStack(s=>{if(s.length){setPage(s[s.length-1]);return s.slice(0,-1)}setPage('home');return s});return true};
- useEffect(()=>{const sub=BackHandler.addEventListener('hardwareBackPress',back);return()=>sub.remove()},[]);
+ useEffect(()=>{const sub=BackHandler.addEventListener('hardwareBackPress',back);return()=>sub.remove()},[page,stack]);
  const action=(label,fn,secondary=false)=> <Pressable onPress={fn} style={[styles.button,secondary&&styles.secondary]}><Text style={[styles.buttonText,secondary&&styles.secondaryText]}>{label}</Text></Pressable>;
  const field=(label,value,set,placeholder,secure=false,keyboard='default')=><View style={styles.field}><Text style={styles.label}>{label}</Text><TextInput value={value} onChangeText={set} placeholder={placeholder} placeholderTextColor="#777177" secureTextEntry={secure} keyboardType={keyboard} style={styles.input}/></View>;
  const header=(title,sub)=> <View style={styles.header}><Pressable onPress={back}><Text style={styles.back}>{t.back}</Text></Pressable><Text style={styles.kicker}>{title.toUpperCase()}</Text>{sub?<Text style={styles.heading}>{sub}</Text>:null}</View>;
