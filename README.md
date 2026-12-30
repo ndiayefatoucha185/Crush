@@ -1,21 +1,43 @@
-# CRUSH — écrans React Native inspirés de l’export Figma
+# CRUSH — application mobile Expo / React Native
 
-L’application Expo remplace le parcours image-only par des écrans React Native natifs : onboarding, inscription/connexion (formulaires locaux), accueil, sélection des formules, comparaison, création de déclaration et aperçu du brouillon. Les couleurs et le style Velours Noir (bordeaux, or champagne, fond sombre) reprennent la direction visuelle de l’export.
+Cette branche transforme le prototype en écrans et parcours React Native interactifs, avec la direction visuelle Velours Noir (fond noir profond, bordeaux et or champagne). Le code est un socle front-end : les intégrations de production ne sont pas simulées comme si elles étaient déjà actives.
 
-## Lancer
-1. Installer Node.js LTS et Expo Go sur Android.
-2. Cloner ou extraire le dépôt.
-3. Exécuter `npm install`.
-4. Exécuter `npx expo start --clear`, puis scanner le QR code.
+## Démarrer sous Windows (PowerShell)
 
-## Parcours implémentés
-- Splash et onboarding de présentation / fonctionnement / confidentialité.
-- Formulaires inscription et connexion avec validation basique en local.
-- Dashboard, navigation par onglets et profil.
-- Formules Standard / Premium, comparaison et choix de durée.
-- Création de déclaration : destinataire, numéro, format modèle et message, puis écran brouillon.\n- Écrans Premium dédiés My Invitation, My Surprise et CRUSH Coach avec champs et actions locales.
+```powershell
+git clone https://github.com/ndiayefatoucha185/Crush.git
+cd Crush
+git fetch origin
+git switch fix/figma-faithful-functional-app
+npm install
+npx expo start --clear
+```
 
-## Limites d’intégration à traiter
-Les formulaires d’authentification et actions de déclaration sont actuellement locaux/simulés. Aucun serveur ni base de données, OTP SMS, paiement, WhatsApp/SMS de livraison, stockage persistant ou réception des réponses n’est connecté. Les durées et prix affichés restent des hypothèses de configuration. Les écrans doivent encore être affinés en comparant individuellement aux exports et les modules Premium (My Invitation, My Surprise, CRUSH Coach), notifications, gestion complète d’abonnement et localisation sont à approfondir.
+Installe Expo Go sur le téléphone Android, connecte le téléphone et le PC au même réseau Wi-Fi, puis scanne le QR code affiché dans le terminal. Si le réseau bloque la connexion, lance `npx expo start --tunnel`.
 
-Le travail est réalisé sur la branche `fix/figma-faithful-functional-app`; `main` reste inchangée.
+Si le dépôt est déjà cloné localement :
+```powershell
+git fetch origin
+git switch fix/figma-faithful-functional-app
+git pull
+npm install
+npx expo start --clear
+```
+
+## Parcours présents dans l’application
+
+- Splash, onboarding de présentation, fonctionnement et confidentialité.
+- Inscription et connexion avec contrôles de formulaire locaux.
+- Dashboard et navigation Home / Déclarations / Notifications / Profil.
+- Formules Standard et Premium, comparaison, durées Weekly / Monthly / Yearly et récapitulatif.
+- Création d’une déclaration : destinataire, numéro, modèle (message simple, animation ou vidéo préconçue), message et écran brouillon.
+- Écrans Premium My Invitation, My Surprise et CRUSH Coach avec formulaires et interactions locales.
+- Interface FR / EN pour les libellés principaux.
+
+## État et limites honnêtes
+
+Le front-end est interactif mais n’est pas encore une application de production complète. Les comptes/connexions sont simulés localement ; il n’y a pas encore de backend, base de données, OTP SMS, authentification sécurisée, stockage persistant, intégration de paiement, envoi réel WhatsApp/SMS, gestion réelle des réponses du destinataire, catalogue/commande/livraison de cadeaux, ni service IA distant pour le Coach. Ces fonctionnalités nécessitent des fournisseurs et une configuration sécurisée.
+
+Les écrans doivent aussi être validés visuellement un par un face aux exports Figma sur un appareil réel. Les tarifs affichés sont des paramètres de travail et peuvent être modifiés avant lancement.
+
+Le développement actuel est sur la branche `fix/figma-faithful-functional-app`. La branche `main` n’est pas modifiée.
