@@ -1,181 +1,42 @@
-import React,{useState,useEffect} from 'react';
+import React, {useState, useEffect} from 'react';
 import {StatusBar} from 'expo-status-bar';
-import {View,Image,Pressable,StyleSheet,BackHandler,Dimensions} from 'react-native';
+import {View, Text, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform, BackHandler, StyleSheet} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 
-/**
- * CRUSH exported Figma presentation.
- * All exported screen artwork is preserved pixel-for-pixel. Transparent
- * interaction zones provide forward/back navigation without page counters.
- * The image assets are the authoritative visuals; no restyling is applied.
- */
-const FIGMA_SCREENS=[
-  require('./assets/screens/screen-002.jpg'),
-  require('./assets/screens/screen-003.jpg'),
-  require('./assets/screens/screen-004.jpg'),
-  require('./assets/screens/screen-005.jpg'),
-  require('./assets/screens/screen-006.jpg'),
-  require('./assets/screens/screen-007.jpg'),
-  require('./assets/screens/screen-008.jpg'),
-  require('./assets/screens/screen-009.jpg'),
-  require('./assets/screens/screen-010.jpg'),
-  require('./assets/screens/screen-011.jpg'),
-  require('./assets/screens/screen-012.jpg'),
-  require('./assets/screens/screen-013.jpg'),
-  require('./assets/screens/screen-014.jpg'),
-  require('./assets/screens/screen-015.jpg'),
-  require('./assets/screens/screen-016.jpg'),
-  require('./assets/screens/screen-017.jpg'),
-  require('./assets/screens/screen-018.jpg'),
-  require('./assets/screens/screen-019.jpg'),
-  require('./assets/screens/screen-020.jpg'),
-  require('./assets/screens/screen-021.jpg'),
-  require('./assets/screens/screen-022.jpg'),
-  require('./assets/screens/screen-023.jpg'),
-  require('./assets/screens/screen-024.jpg'),
-  require('./assets/screens/screen-025.jpg'),
-  require('./assets/screens/screen-026.jpg'),
-  require('./assets/screens/screen-027.jpg'),
-  require('./assets/screens/screen-028.jpg'),
-  require('./assets/screens/screen-029.jpg'),
-  require('./assets/screens/screen-030.jpg'),
-  require('./assets/screens/screen-031.jpg'),
-  require('./assets/screens/screen-032.jpg'),
-  require('./assets/screens/screen-033.jpg'),
-  require('./assets/screens/screen-034.jpg'),
-  require('./assets/screens/screen-035.jpg'),
-  require('./assets/screens/screen-036.jpg'),
-  require('./assets/screens/screen-037.jpg'),
-  require('./assets/screens/screen-038.jpg'),
-  require('./assets/screens/screen-039.jpg'),
-  require('./assets/screens/screen-040.jpg'),
-  require('./assets/screens/screen-041.jpg'),
-  require('./assets/screens/screen-042.jpg'),
-  require('./assets/screens/screen-043.jpg'),
-  require('./assets/screens/screen-044.jpg'),
-  require('./assets/screens/screen-045.jpg'),
-  require('./assets/screens/screen-046.jpg'),
-  require('./assets/screens/screen-047.jpg'),
-  require('./assets/screens/screen-048.jpg'),
-  require('./assets/screens/screen-049.jpg'),
-  require('./assets/screens/screen-050.jpg'),
-  require('./assets/screens/screen-051.jpg'),
-  require('./assets/screens/screen-052.jpg'),
-  require('./assets/screens/screen-053.jpg'),
-  require('./assets/screens/screen-054.jpg'),
-  require('./assets/screens/screen-055.jpg'),
-  require('./assets/screens/screen-056.jpg'),
-  require('./assets/screens/screen-057.jpg'),
-  require('./assets/screens/screen-058.jpg'),
-  require('./assets/screens/screen-059.jpg'),
-  require('./assets/screens/screen-060.jpg'),
-  require('./assets/screens/screen-061.jpg'),
-  require('./assets/screens/screen-062.jpg'),
-  require('./assets/screens/screen-063.jpg'),
-  require('./assets/screens/screen-064.jpg'),
-  require('./assets/screens/screen-065.jpg'),
-  require('./assets/screens/screen-066.jpg'),
-  require('./assets/screens/screen-067.jpg'),
-  require('./assets/screens/screen-068.jpg'),
-  require('./assets/screens/screen-069.jpg'),
-  require('./assets/screens/screen-070.jpg'),
-  require('./assets/screens/screen-071.jpg'),
-  require('./assets/screens/screen-072.jpg'),
-  require('./assets/screens/screen-073.jpg'),
-  require('./assets/screens/screen-074.jpg'),
-  require('./assets/screens/screen-075.jpg'),
-  require('./assets/screens/screen-076.jpg'),
-  require('./assets/screens/screen-077.jpg'),
-  require('./assets/screens/screen-078.jpg'),
-  require('./assets/screens/screen-079.jpg'),
-  require('./assets/screens/screen-080.jpg'),
-  require('./assets/screens/screen-081.jpg'),
-  require('./assets/screens/screen-082.jpg'),
-  require('./assets/screens/screen-083.jpg'),
-  require('./assets/screens/screen-084.jpg'),
-  require('./assets/screens/screen-085.jpg'),
-  require('./assets/screens/screen-086.jpg'),
-  require('./assets/screens/screen-087.jpg'),
-  require('./assets/screens/screen-088.jpg'),
-  require('./assets/screens/screen-089.jpg'),
-  require('./assets/screens/screen-090.jpg'),
-  require('./assets/screens/screen-091.jpg'),
-  require('./assets/screens/screen-092.jpg'),
-  require('./assets/screens/screen-093.jpg'),
-  require('./assets/screens/screen-094.jpg'),
-  require('./assets/screens/screen-095.jpg'),
-  require('./assets/screens/screen-096.jpg'),
-  require('./assets/screens/screen-097.jpg'),
-  require('./assets/screens/screen-098.jpg'),
-  require('./assets/screens/screen-099.jpg'),
-  require('./assets/screens/screen-100.jpg'),
-  require('./assets/screens/screen-101.jpg'),
-  require('./assets/screens/screen-102.jpg'),
-  require('./assets/screens/screen-103.jpg'),
-  require('./assets/screens/screen-104.jpg'),
-  require('./assets/screens/screen-105.jpg'),
-  require('./assets/screens/screen-106.jpg'),
-  require('./assets/screens/screen-107.jpg'),
-  require('./assets/screens/screen-108.jpg'),
-  require('./assets/screens/screen-109.jpg'),
-  require('./assets/screens/screen-110.jpg'),
-  require('./assets/screens/screen-111.jpg'),
-  require('./assets/screens/screen-112.jpg'),
-  require('./assets/screens/screen-113.jpg'),
-  require('./assets/screens/screen-114.jpg'),
-  require('./assets/screens/screen-115.jpg'),
-  require('./assets/screens/screen-116.jpg'),
-  require('./assets/screens/screen-117.jpg'),
-  require('./assets/screens/screen-118.jpg'),
-  require('./assets/screens/screen-119.jpg'),
-  require('./assets/screens/screen-120.jpg'),
-  require('./assets/screens/screen-121.jpg'),
-  require('./assets/screens/screen-122.jpg'),
-  require('./assets/screens/screen-123.jpg'),
-  require('./assets/screens/screen-124.jpg'),
-  require('./assets/screens/screen-125.jpg'),
-  require('./assets/screens/screen-126.jpg'),
-  require('./assets/screens/screen-127.jpg'),
-  require('./assets/screens/screen-128.jpg'),
-  require('./assets/screens/screen-129.jpg'),
-  require('./assets/screens/screen-130.jpg'),
-  require('./assets/screens/screen-131.jpg'),
-  require('./assets/screens/screen-132.jpg'),
-  require('./assets/screens/screen-133.jpg'),
-  require('./assets/screens/screen-134.jpg'),
-  require('./assets/screens/screen-135.jpg'),
-  require('./assets/screens/screen-136.jpg'),
-  require('./assets/screens/screen-137.jpg'),
-  require('./assets/screens/screen-138.jpg'),
-  require('./assets/screens/screen-139.jpg'),
-  require('./assets/screens/screen-140.jpg'),
-  require('./assets/screens/screen-141.jpg'),
-  require('./assets/screens/screen-142.jpg'),
-  require('./assets/screens/screen-143.jpg'),
-  require('./assets/screens/screen-144.jpg'),
-  require('./assets/screens/screen-145.jpg'),
-  require('./assets/screens/screen-146.jpg')
-];
+const GOLD='#D9B96E', BG='#09090B', PANEL='#171518', BORDEAUX='#4A1025', MUTED='#B9B1B4', WHITE='#F8F1F2';
+const copy={
+ fr:{skip:'Passer',next:'Continuer →',create:'Créer mon compte →',login:'Se connecter →',welcome:'Dites-le avec élégance.',welcomeDesc:'CRUSH vous aide à faire une déclaration romantique personnalisée, avec ou sans votre nom.',how:'Une déclaration en trois temps.',privacy:'Vous décidez de ce qui se révèle.',privacyDesc:'Restez anonyme, puis choisissez quand révéler votre identité.',signup:'Inscription',join:'Rejoignez CRUSH.',signupDesc:'Quelques informations suffisent pour faire votre première déclaration.',first:'Prénom',phone:'Numéro de téléphone',password:'Mot de passe',loginTitle:'Connexion',hello:'Ravi de vous revoir.',loginDesc:'Connectez-vous pour retrouver vos déclarations.',home:'Accueil',declarations:'Déclarations',notifications:'Notifications',profile:'Profil',good:'BONSOIR',question:'Qui fait battre votre cœur ?',new:'NOUVELLE DÉCLARATION',start:'Faire une déclaration',startDesc:'Un message, un lien, un frisson — anonyme si vous le souhaitez.',plans:'Choisir une formule',standard:'Standard',premium:'Premium',week:'/ semaine',explore:'Explorer sans abonnement',forgot:'Mot de passe oublié ?',account:'Pas encore de compte ?',have:'Déjà un compte ?',template:'Modèles de déclaration',recipient:'À qui souhaitez-vous déclarer votre flamme ?',recipientName:'Prénom du destinataire',message:'Votre message',send:'Préparer ma déclaration →',back:'← Retour',save:'Enregistrer',sent:'Déclaration préparée',invitation:'My Invitation',surprise:'My Surprise',coach:'CRUSH Coach',step1:'Choisissez un destinataire',step2:'Écrivez votre message',step3:'Envoyez par WhatsApp ou SMS',stepDesc1:'Saisissez son prénom et son numéro de téléphone.',stepDesc2:'Partez d’un modèle ou rédigez votre message anonyme si vous le souhaitez.',stepDesc3:'La personne reçoit un lien CRUSH et peut vous répondre.'},
+ en:{skip:'Skip',next:'Continue →',create:'Create my account →',login:'Log in →',welcome:'Say it elegantly.',welcomeDesc:'CRUSH helps you make a personalized romantic declaration, with or without your name.',how:'A declaration in three steps.',privacy:'You decide what is revealed.',privacyDesc:'Stay anonymous, then choose when to reveal your identity.',signup:'Sign up',join:'Join CRUSH.',signupDesc:'A few details are enough to make your first declaration.',first:'First name',phone:'Phone number',password:'Password',loginTitle:'Log in',hello:'Welcome back.',loginDesc:'Log in to find your declarations.',home:'Home',declarations:'Declarations',notifications:'Notifications',profile:'Profile',good:'GOOD EVENING',question:'Who makes your heart beat?',new:'NEW DECLARATION',start:'Make a declaration',startDesc:'A message, a link, a thrill — anonymous if you wish.',plans:'Choose a plan',standard:'Standard',premium:'Premium',week:'/ week',explore:'Explore without subscription',forgot:'Forgot password?',account:'No account yet?',have:'Already have an account?',template:'Declaration templates',recipient:'Who would you like to confess to?',recipientName:'Recipient first name',message:'Your message',send:'Prepare my declaration →',back:'← Back',save:'Save',sent:'Declaration prepared',invitation:'My Invitation',surprise:'My Surprise',coach:'CRUSH Coach',step1:'Choose a recipient',step2:'Write your message',step3:'Send by WhatsApp or SMS',stepDesc1:'Enter their first name and phone number.',stepDesc2:'Choose a template or write your anonymous message.',stepDesc3:'They receive a CRUSH link and can reply.'}
+};
 export default function App(){
- const [index,setIndex]=useState(0);
- const back=()=>{setIndex(i=>Math.max(0,i-1));return true;};
- const next=()=>setIndex(i=>Math.min(FIGMA_SCREENS.length-1,i+1));
- useEffect(()=>{const sub=BackHandler.addEventListener('hardwareBackPress',back);return()=>sub.remove();},[]);
- return <SafeAreaView style={styles.root} edges={['top','bottom','left','right']}>
-   <StatusBar hidden />
-   <View style={styles.stage}>
-    <Image source={FIGMA_SCREENS[index]} resizeMode="contain" style={styles.screen}/>
-    {/* Invisible navigation targets, so they do not alter the Figma design. */}
-    <Pressable accessibilityLabel="Retour" onPress={back} style={styles.backZone}/>
-    <Pressable accessibilityLabel="Continuer" onPress={next} style={styles.nextZone}/>
-   </View>
- </SafeAreaView>;
+ const [page,setPage]=useState('splash'),[stack,setStack]=useState([]),[lang,setLang]=useState('fr'),[tab,setTab]=useState('home');
+ const [name,setName]=useState(''),[phone,setPhone]=useState(''),[password,setPassword]=useState(''),[recipient,setRecipient]=useState(''),[message,setMessage]=useState(''),[tier,setTier]=useState('Standard'),[template,setTemplate]=useState('Un message simple'),[notice,setNotice]=useState('');
+ const t=copy[lang];
+ const go=(p)=>{setStack(s=>[...s,page]);setPage(p);setNotice('');};
+ const back=()=>{setStack(s=>{if(s.length){setPage(s[s.length-1]);return s.slice(0,-1)}setPage('home');return s});return true};
+ useEffect(()=>{const sub=BackHandler.addEventListener('hardwareBackPress',back);return()=>sub.remove()},[]);
+ const action=(label,fn,secondary=false)=> <Pressable onPress={fn} style={[styles.button,secondary&&styles.secondary]}><Text style={[styles.buttonText,secondary&&styles.secondaryText]}>{label}</Text></Pressable>;
+ const field=(label,value,set,placeholder,secure=false,keyboard='default')=><View style={styles.field}><Text style={styles.label}>{label}</Text><TextInput value={value} onChangeText={set} placeholder={placeholder} placeholderTextColor="#777177" secureTextEntry={secure} keyboardType={keyboard} style={styles.input}/></View>;
+ const header=(title,sub)=> <View style={styles.header}><Pressable onPress={back}><Text style={styles.back}>{t.back}</Text></Pressable><Text style={styles.kicker}>{title.toUpperCase()}</Text>{sub?<Text style={styles.heading}>{sub}</Text>:null}</View>;
+ const card=(title,desc,fn)=> <Pressable onPress={fn} style={styles.card}><Text style={styles.cardTitle}>{title}</Text><Text style={styles.body}>{desc}</Text></Pressable>;
+ const onboarding=(kicker,title,desc,button,next)=> <View style={styles.center}><Text style={styles.orbit}>♡</Text><Text style={styles.kicker}>{kicker}</Text><Text style={styles.headingCenter}>{title}</Text><Text style={styles.bodyCenter}>{desc}</Text><View style={styles.bottom}>{action(button,()=>go(next))}</View></View>;
+ return <SafeAreaView style={styles.root}><StatusBar style="light"/><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?'padding':undefined}>
+ {page==='splash'&&<Pressable style={styles.center} onPress={()=>go('onboard1')}><Text style={styles.orbit}>♡</Text><Text style={styles.brand}>• C R U S H</Text><Text style={styles.tag}>Qui fait battre votre cœur ?</Text><Text style={styles.kicker}>T O U C H E Z   P O U R   C O M M E N C E R</Text></Pressable>}
+ {page==='onboard1'&&<><Pressable style={styles.skip} onPress={()=>go('signup')}><Text style={styles.body}>{t.skip}</Text></Pressable>{onboarding('BIENVENUE',t.welcome,t.welcomeDesc,t.next,'onboard2')}</>}
+ {page==='onboard2'&&<><Pressable style={styles.skip} onPress={()=>go('signup')}><Text style={styles.body}>{t.skip}</Text></Pressable><View style={styles.content}><Text style={styles.kicker}>COMMENT ÇA MARCHE</Text><Text style={styles.heading}>{t.how}</Text>{[ [t.step1,t.stepDesc1],[t.step2,t.stepDesc2],[t.step3,t.stepDesc3] ].map((x,i)=><View style={styles.step} key={i}><Text style={styles.stepNum}>{i+1}</Text><View style={{flex:1}}><Text style={styles.cardTitleSmall}>{x[0]}</Text><Text style={styles.bodySmall}>{x[1]}</Text></View></View>)}<View style={styles.bottom}>{action(t.next,()=>go('privacy'))}</View></View></>}
+ {page==='privacy'&&<View style={styles.content}><View style={styles.center}><Text style={styles.orbit}>♧</Text><Text style={styles.kicker}>CONFIDENTIALITÉ</Text><Text style={styles.headingCenter}>{t.privacy}</Text><Text style={styles.bodyCenter}>{t.privacyDesc}</Text><Text style={styles.bodyCenter}>◎ Anonymat possible pour chaque déclaration</Text><Text style={styles.bodyCenter}>◷ Vous choisissez le moment de la révélation</Text><Text style={styles.bodyCenter}>◇ Discussion uniquement avec consentement mutuel</Text></View><View style={styles.bottom}>{action(t.create,()=>go('signup'))}{action(t.have+'  '+t.login,()=>go('login'),true)}</View></View>}
+ {page==='signup'&&<ScrollView contentContainerStyle={styles.content}>{header(t.signup,t.join)}<Text style={styles.body}>{t.signupDesc}</Text>{field(t.first,name,setName,'Ex. Awa')}{field(t.phone,phone,setPhone,'77 123 45 67',false,'phone-pad')}{field(t.password,password,setPassword,'••••••••',true)}{action(t.create,()=>{if(name.trim()&&phone.trim()&&password.length>=4){setNotice('Compte local prêt. La vérification SMS et le backend devront être connectés.');go('home')}else setNotice('Veuillez renseigner les champs (mot de passe : 4 caractères minimum).')})}<Text style={styles.notice}>{notice}</Text>{action(t.have+'  '+t.login,()=>go('login'),true)}</ScrollView>}
+ {page==='login'&&<ScrollView contentContainerStyle={styles.content}>{header(t.loginTitle,t.hello)}<Text style={styles.body}>{t.loginDesc}</Text>{field(t.phone,phone,setPhone,'77 123 45 67',false,'phone-pad')}{field(t.password,password,setPassword,'••••••••',true)}<Pressable onPress={()=>setNotice('La récupération nécessitera la connexion au service d’authentification.')}><Text style={styles.link}>{t.forgot}</Text></Pressable>{action(t.login,()=>{if(phone.trim()&&password){setNotice('Connexion locale simulée. Authentification serveur à brancher.');go('home')}else setNotice('Renseignez votre numéro et votre mot de passe.')})}<Text style={styles.notice}>{notice}</Text>{action(t.account+'  '+t.create,()=>go('signup'),true)}<Pressable onPress={()=>setLang(lang==='fr'?'en':'fr')}><Text style={styles.link}>FR  |  EN</Text></Pressable></ScrollView>}
+ {page==='home'&&<View style={{flex:1}}><ScrollView contentContainerStyle={styles.content}><View style={styles.topline}><Text style={styles.brandSmall}>• C R U S H</Text><Pressable onPress={()=>setLang(lang==='fr'?'en':'fr')}><Text style={styles.link}>FR | EN</Text></Pressable></View><Text style={styles.kicker}>{t.good}</Text><Text style={styles.tag}>{t.question}</Text><Pressable onPress={()=>go('declare')} style={styles.hero}><Text style={styles.kicker}>{t.new}</Text><Text style={styles.heroTitle}>{t.start}</Text><Text style={styles.body}>{t.startDesc}</Text><Text style={styles.goldText}>Commencer →</Text></Pressable><Text style={styles.label}>{t.plans}</Text><View style={styles.row}><Pressable onPress={()=>{setTier('Standard');go('plans')}} style={styles.plan}><Text style={styles.cardTitle}>{t.standard}</Text><Text style={styles.goldText}>Dès 500 FCFA{t.week}</Text></Pressable><Pressable onPress={()=>{setTier('Premium');go('plans')}} style={styles.plan}><Text style={styles.cardTitle}>{t.premium}</Text><Text style={styles.goldText}>Dès 1 000 FCFA{t.week}</Text></Pressable></View><Text style={styles.notice}>Standard · 10 déclarations · 1 500 FCFA / mois</Text></ScrollView><View style={styles.nav}>{[['home',t.home],['declarations',t.declarations],['notifications',t.notifications],['profile',t.profile]].map(([key,label])=><Pressable key={key} onPress={()=>setTab(key)}><Text style={[styles.navLabel,tab===key&&{color:GOLD}]}>{label}</Text></Pressable>)}</View>{tab!=='home'&&<View style={styles.tabPanel}><Text style={styles.heading}>{tab==='declarations'?t.declarations:tab==='notifications'?t.notifications:t.profile}</Text>{tab==='declarations'?card('Nouvelle déclaration','Créer une nouvelle déclaration',()=>go('declare')):tab==='profile'?card(name||'Mon profil','Gérer les paramètres du compte',()=>go('profile')): <Text style={styles.body}>Vous n’avez pas de notification pour le moment.</Text>}</View>}</View>}
+ {page==='plans'&&<ScrollView contentContainerStyle={styles.content}>{header('ABONNEMENTS','Votre formule.')}{['Standard','Premium'].map((x)=><Pressable key={x} onPress={()=>setTier(x)} style={[styles.planFull,tier===x&&styles.selected]}><Text style={styles.cardTitle}>{x} {tier===x?'✓':'○'}</Text><Text style={styles.goldText}>Dès {x==='Standard'?'500':'1 000'} FCFA / semaine</Text><Text style={styles.body}>{x==='Standard'?'Déclarations anonymes avec textes, animations et vidéos préconçues.':'Tout Standard, plus My Invitation, My Surprise et CRUSH Coach.'}</Text></Pressable>)}{action('Comparer les formules →',()=>go('compare'),true)}{action('Continuer →',()=>go('duration'))}{action(t.explore,()=>go('home'),true)}</ScrollView>}
+ {page==='compare'&&<ScrollView contentContainerStyle={styles.content}>{header('COMPARAISON','Deux façons de déclarer.')}{card('Standard','Messages anonymes · modèles · animations · vidéos',()=>setTier('Standard'))}{card('Premium','Tout Standard + My Invitation · My Surprise · CRUSH Coach',()=>setTier('Premium'))}{action('Choisir '+tier+' →',()=>go('duration'))}</ScrollView>}
+ {page==='duration'&&<View style={styles.content}>{header('DURÉE',tier)}{['Weekly · 500 FCFA','Monthly · 1 500 FCFA','Yearly · 10 000 FCFA'].map(x=>card(x,'Sélectionner cette durée',()=>setNotice(x+' sélectionné')))}<Text style={styles.notice}>{notice}</Text>{action('Continuer →',()=>go('summary'))}</View>}
+ {page==='summary'&&<View style={styles.content}>{header('RÉCAPITULATIF','Votre abonnement')}{card(tier,'Durée et paiement à confirmer dans le service de paiement connecté.',()=>{})}{action('Confirmer →',()=>setNotice('Paiement non activé : le fournisseur devra être intégré.'))}<Text style={styles.notice}>{notice}</Text></View>}
+ {page==='declare'&&<ScrollView contentContainerStyle={styles.content}>{header('NOUVELLE DÉCLARATION',t.recipient)}{field(t.recipientName,recipient,setRecipient,'Ex. Amadou')}{field(t.phone,phone,setPhone,'77 123 45 67',false,'phone-pad')}<Text style={styles.label}>{t.template}</Text>{['Un message simple','Animation romantique','Vidéo préconçue'].map(x=><Pressable key={x} onPress={()=>setTemplate(x)} style={[styles.template,template===x&&styles.selected]}><Text style={styles.cardTitleSmall}>{x} {template===x?'✓':''}</Text></Pressable>)}{field(t.message,message,setMessage,'Écrivez ce que vous ressentez…')}{action(t.send,()=>{if(recipient.trim()&&phone.trim()&&message.trim()){setNotice('Brouillon créé. Envoi WhatsApp/SMS à connecter.');go('draft')}else setNotice('Complétez le prénom, le numéro et le message.')})}<Text style={styles.notice}>{notice}</Text></ScrollView>}
+ {page==='draft'&&<View style={styles.content}>{header(t.sent,'Votre déclaration')}{card(recipient+' · '+template,message,()=>{})}<Text style={styles.body}>Votre déclaration est préparée. La livraison via WhatsApp/SMS sera activée après intégration du service d’envoi.</Text>{action('Retour à l’accueil →',()=>go('home'))}</View>}
+ {page==='profile'&&<View style={styles.content}>{header(t.profile,name||'Mon profil')}{card('Compte','Informations personnelles',()=>{})}{card('Abonnement','Gérer ma formule',()=>go('plans'))}{action(t.back,back,true)}</View>}
+ </KeyboardAvoidingView></SafeAreaView>;
 }
-const {width,height}=Dimensions.get('window');
 const styles=StyleSheet.create({
- root:{flex:1,backgroundColor:'#0B0B0D'},
- stage:{flex:1,alignItems:'center',justifyContent:'center'},
- screen:{width,height,position:'absolute'},
- backZone:{position:'absolute',left:0,top:0,width:'18%',height:'15%',backgroundColor:'transparent'},
- nextZone:{position:'absolute',right:0,bottom:0,width:'82%',height:'85%',backgroundColor:'transparent'}
+ root:{flex:1,backgroundColor:BG},content:{flexGrow:1,paddingHorizontal:20,paddingTop:14,paddingBottom:24},center:{flex:1,alignItems:'center',justifyContent:'center',paddingHorizontal:24},bottom:{marginTop:'auto',paddingTop:20,width:'100%'},skip:{position:'absolute',right:20,top:16,zIndex:3},brand:{color:WHITE,fontSize:29,letterSpacing:5,marginTop:20},brandSmall:{color:WHITE,fontSize:18,letterSpacing:3},tag:{color:GOLD,fontFamily:'serif',fontSize:22,fontStyle:'italic',marginTop:12},orbit:{color:GOLD,fontSize:65,borderWidth:1,borderColor:GOLD,borderRadius:60,width:118,height:118,textAlign:'center',textAlignVertical:'center',marginBottom:26,backgroundColor:BORDEAUX},kicker:{color:GOLD,fontSize:9,letterSpacing:2.4,marginBottom:12},heading:{color:WHITE,fontFamily:'serif',fontSize:29,lineHeight:35,marginBottom:14},headingCenter:{color:WHITE,fontFamily:'serif',fontSize:29,lineHeight:35,textAlign:'center',marginVertical:12},body:{color:MUTED,fontSize:12,lineHeight:19},bodyCenter:{color:MUTED,fontSize:12,lineHeight:19,textAlign:'center',marginTop:10},button:{backgroundColor:GOLD,borderRadius:28,minHeight:48,alignItems:'center',justifyContent:'center',paddingHorizontal:16,marginTop:12},buttonText:{color:'#17120A',fontWeight:'600',fontSize:13},secondary:{backgroundColor:'transparent',borderWidth:1,borderColor:'#5B4A31'},secondaryText:{color:GOLD},header:{marginBottom:14},back:{color:GOLD,fontSize:12,marginBottom:24},field:{marginTop:18},label:{color:'#D8D0D3',fontSize:11,marginBottom:8},input:{height:48,borderWidth:1,borderColor:'#332D32',borderRadius:10,backgroundColor:PANEL,color:WHITE,paddingHorizontal:14,fontSize:13},notice:{color:GOLD,fontSize:11,marginTop:12,lineHeight:17},link:{color:WHITE,fontSize:11,textAlign:'right',marginTop:12},step:{flexDirection:'row',alignItems:'center',padding:14,backgroundColor:PANEL,borderRadius:14,borderWidth:1,borderColor:'#332D32',marginTop:10},stepNum:{color:GOLD,borderWidth:1,borderColor:'#755C36',borderRadius:20,width:30,height:30,textAlign:'center',textAlignVertical:'center',marginRight:12,fontSize:12},cardTitleSmall:{color:WHITE,fontSize:12,marginBottom:5},bodySmall:{color:MUTED,fontSize:10,lineHeight:15},topline:{flexDirection:'row',justifyContent:'space-between',alignItems:'center',marginBottom:24},hero:{backgroundColor:BORDEAUX,borderRadius:22,borderWidth:1,borderColor:'#6B3A47',padding:18,marginTop:18,marginBottom:24},heroTitle:{color:WHITE,fontFamily:'serif',fontSize:25,marginBottom:10},goldText:{color:GOLD,fontSize:12,marginTop:10},plan:{flex:1,borderWidth:1,borderColor:'#4C3B2A',borderRadius:14,backgroundColor:PANEL,padding:13,marginRight:8},row:{flexDirection:'row',marginTop:12},cardTitle:{color:WHITE,fontFamily:'serif',fontSize:18},planFull:{borderWidth:1,borderColor:'#514334',borderRadius:16,padding:16,marginTop:14,backgroundColor:PANEL},selected:{borderColor:GOLD,backgroundColor:'#28221A'},card:{backgroundColor:PANEL,borderRadius:14,borderWidth:1,borderColor:'#342E32',padding:16,marginTop:12},nav:{flexDirection:'row',justifyContent:'space-around',borderTopWidth:1,borderColor:'#302A2F',paddingVertical:12,backgroundColor:'#0D0C0E'},navLabel:{color:MUTED,fontSize:10},tabPanel:{padding:16,backgroundColor:'#171015'},template:{padding:13,borderRadius:12,borderWidth:1,borderColor:'#3B3034',marginTop:8}
 });
