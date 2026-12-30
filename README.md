@@ -1,17 +1,21 @@
-# CRUSH — reconstruction visuelle basée sur le PDF Figma
+# CRUSH — écrans React Native inspirés de l’export Figma
 
-Ce projet Expo affiche les écrans exportés de la maquette PDF CRUSH, en conservant leur composition visuelle sans les réinterpréter.
+L’application Expo remplace le parcours image-only par des écrans React Native natifs : onboarding, inscription/connexion (formulaires locaux), accueil, sélection des formules, comparaison, création de déclaration et aperçu du brouillon. Les couleurs et le style Velours Noir (bordeaux, or champagne, fond sombre) reprennent la direction visuelle de l’export.
 
 ## Lancer
 1. Installer Node.js LTS et Expo Go sur Android.
-2. Extraire le ZIP dans un dossier.
-3. Dans ce dossier, exécuter `npm install`.
-4. Exécuter `npx expo start --clear` et scanner le QR code.
+2. Cloner ou extraire le dépôt.
+3. Exécuter `npm install`.
+4. Exécuter `npx expo start --clear`, puis scanner le QR code.
 
-## Navigation de preview
-- Toucher la zone droite pour avancer d'un écran.
-- Toucher la zone gauche pour revenir.
-- Le bouton Retour Android revient à l'écran précédent.
+## Parcours implémentés
+- Splash et onboarding de présentation / fonctionnement / confidentialité.
+- Formulaires inscription et connexion avec validation basique en local.
+- Dashboard, navigation par onglets et profil.
+- Formules Standard / Premium, comparaison et choix de durée.
+- Création de déclaration : destinataire, numéro, format modèle et message, puis écran brouillon.
 
-## Important
-Cette version est une **prévisualisation visuelle navigable** du document exporté (145 pages). Les pages sont des images raster, donc les champs, paiements, comptes, messages, données backend et interactions métier ne sont pas encore implémentés comme composants natifs. La reconstruction fonctionnelle native et l'intégration backend sont un chantier distinct.
+## Limites d’intégration à traiter
+Les formulaires d’authentification et actions de déclaration sont actuellement locaux/simulés. Aucun serveur ni base de données, OTP SMS, paiement, WhatsApp/SMS de livraison, stockage persistant ou réception des réponses n’est connecté. Les durées et prix affichés restent des hypothèses de configuration. Les écrans doivent encore être affinés en comparant individuellement aux exports et les modules Premium (My Invitation, My Surprise, CRUSH Coach), notifications, gestion complète d’abonnement et localisation sont à approfondir.
+
+Le travail est réalisé sur la branche `fix/figma-faithful-functional-app`; `main` reste inchangée.
