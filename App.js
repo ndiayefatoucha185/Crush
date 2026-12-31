@@ -18,10 +18,11 @@ export default function App(){
  const selectedPrice=prices[tier][durationChoice];
  const dateAfter=(duration)=>{const d=new Date();if(duration==='Weekly')d.setDate(d.getDate()+7);else if(duration==='Monthly')d.setMonth(d.getMonth()+1);else d.setFullYear(d.getFullYear()+1);return d;};
  const currentSubscriptionActive=!!subscription&&subscription.status==='active'&&new Date(subscription.endsAt).getTime()>Date.now();
- const money=(amount)=>String(amount).replace(/\\B(?=(\\d{3})+(?!\\d))/g,' ');
+ const subscriptionHasAccess=!!subscription&&['active','cancelled'].includes(subscription.status)&&new Date(subscription.endsAt).getTime()>Date.now();
+ const money=(amount)=>String(amount).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
  const premiumPages=['invitation','surprise','coach'];
  const tabPages=['home','declarations','notifications','profile'];
- const go=(p)=>{if(premiumPages.includes(p)&&activeTier!=='Premium'){setStack(s=>[...s,page]);setPage('premium-required');setNotice('Cette fonctionnalité est réservée à Premium.');return;}if(tabPages.includes(p)){setStack([]);setTab(p);setPage(p);setNotice('');return;}setStack(s=>[...s,page]);setPage(p);setNotice('');};
+ const go=(p)=>{if(premiumPages.includes(p)&&!(activeTier==='Premium'&&(!subscription||subscriptionHasAccess))){setStack(s=>[...s,page]);setPage('premium-required');setNotice('Cette fonctionnalité est réservée à Premium.');return;}if(tabPages.includes(p)){setStack([]);setTab(p);setPage(p);setNotice('');return;}setStack(s=>[...s,page]);setPage(p);setNotice('');};
  const back=()=>{setStack(s=>{if(s.length){const previous=s[s.length-1];setPage(previous);if(tabPages.includes(previous))setTab(previous);return s.slice(0,-1)}setPage('home');setTab('home');return s});return true};
  const openTab=(key)=>{setStack([]);setTab(key);setPage(key);setNotice('')};
  const tabIcon=(key)=>({home:'⌂',declarations:'♡',notifications:'♧',profile:'♙'}[key]||'○');
