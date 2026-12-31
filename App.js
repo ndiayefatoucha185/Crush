@@ -14,9 +14,10 @@ export default function App(){
  const [durationChoice,setDurationChoice]=useState('Weekly'),[payMethod,setPayMethod]=useState('Wave'),[invitationDate,setInvitationDate]=useState(''),[surpriseDetail,setSurpriseDetail]=useState(''),[coachPrompt,setCoachPrompt]=useState(''),[drafts,setDrafts]=useState([]);
  const t=copy[lang];
  const premiumPages=['invitation','surprise','coach'];
- const go=(p)=>{if(premiumPages.includes(p)&&activeTier!=='Premium'){setStack(s=>[...s,page]);setPage('premium-required');setNotice('Cette fonctionnalité est réservée à Premium.');return;}setStack(s=>[...s,page]);setPage(p);setNotice('');};
- const back=()=>{setStack(s=>{if(s.length){setPage(s[s.length-1]);return s.slice(0,-1)}setPage('home');setTab('home');return s});return true};
- const openTab=(key)=>{setStack([]);setTab(key);setPage(key)};
+ const tabPages=['home','declarations','notifications','profile'];
+ const go=(p)=>{if(premiumPages.includes(p)&&activeTier!=='Premium'){setStack(s=>[...s,page]);setPage('premium-required');setNotice('Cette fonctionnalité est réservée à Premium.');return;}if(tabPages.includes(p)){setStack([]);setTab(p);setPage(p);setNotice('');return;}setStack(s=>[...s,page]);setPage(p);setNotice('');};
+ const back=()=>{setStack(s=>{if(s.length){const previous=s[s.length-1];setPage(previous);if(tabPages.includes(previous))setTab(previous);return s.slice(0,-1)}setPage('home');setTab('home');return s});return true};
+ const openTab=(key)=>{setStack([]);setTab(key);setPage(key);setNotice('')};
  const tabIcon=(key)=>({home:'⌂',declarations:'♡',notifications:'♧',profile:'♙'}[key]||'○');
  useEffect(()=>{const sub=BackHandler.addEventListener('hardwareBackPress',back);return()=>sub.remove()},[page,stack]);
  const action=(label,fn,secondary=false)=> <Pressable onPress={fn} style={[styles.button,secondary&&styles.secondary]}><Text style={[styles.buttonText,secondary&&styles.secondaryText]}>{String(label??'')}</Text></Pressable>;
