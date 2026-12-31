@@ -27,7 +27,7 @@ npx expo start --clear
 ## Parcours présents dans l’application
 
 - Splash, onboarding de présentation, fonctionnement et confidentialité.
-- Inscription et connexion avec contrôles de formulaire locaux.
+- Lot 1 — parcours local de création de compte, validation de numéro par code de test `246810`, connexion avec vérification des identifiants créés pendant la session, écran de récupération informatif et déconnexion. Les numéros sont normalisés et les mots de passe doivent contenir au moins 8 caractères.
 - Dashboard et navigation Home / Déclarations / Notifications / Profil.
 - Formules Standard et Premium, comparaison, durées Weekly / Monthly / Yearly et récapitulatif. Les droits Premium dépendent maintenant de la formule activée dans le parcours local de test ; les outils Premium sont verrouillés pour Standard.
 - Création d’une déclaration : destinataire, numéro, modèle (message simple, animation ou vidéo préconçue), message et écran brouillon.
@@ -36,7 +36,7 @@ npx expo start --clear
 
 ## État et limites honnêtes
 
-Le front-end est interactif mais n’est pas encore une application de production complète. Les comptes/connexions et l’activation de formule sont simulés localement (le récapitulatif indique explicitement qu’aucun débit n’est effectué) ; il n’y a pas encore de backend, base de données, OTP SMS, authentification sécurisée, stockage persistant, intégration de paiement, envoi réel WhatsApp/SMS, gestion réelle des réponses du destinataire, catalogue/commande/livraison de cadeaux, ni service IA distant pour le Coach. Ces fonctionnalités nécessitent des fournisseurs et une configuration sécurisée.
+Le front-end est interactif mais n’est pas encore une application de production complète. Le Lot 1 est actuellement un parcours de test local : le code `246810` est affiché à l’écran, les comptes ne sont conservés qu’en mémoire pendant que l’application reste ouverte et seront perdus au rechargement ; les mots de passe ne sont donc pas encore stockés de façon sécurisée. Les comptes/connexions et l’activation de formule sont simulés localement (le récapitulatif indique explicitement qu’aucun débit n’est effectué) ; il n’y a pas encore de backend, base de données, OTP SMS, authentification sécurisée, stockage persistant, intégration de paiement, envoi réel WhatsApp/SMS, gestion réelle des réponses du destinataire, catalogue/commande/livraison de cadeaux, ni service IA distant pour le Coach. Ces fonctionnalités nécessitent des fournisseurs et une configuration sécurisée.
 
 Les écrans doivent aussi être validés visuellement un par un face aux exports Figma sur un appareil réel. Les tarifs affichés sont des paramètres de travail et peuvent être modifiés avant lancement.
 
