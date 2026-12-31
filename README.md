@@ -30,7 +30,7 @@ npx expo start --clear
 - Lot 1 — parcours local de création de compte, validation de numéro par code de test `246810`, connexion avec vérification des identifiants créés pendant la session, écran de récupération informatif et déconnexion. Les numéros sont normalisés et les mots de passe doivent contenir au moins 8 caractères.
 - Dashboard et navigation Home / Déclarations / Notifications / Profil.
 - Lot 2 — abonnements : sélection Standard/Premium et Weekly/Monthly/Yearly, calcul des tarifs, choix Wave/Orange Money/carte, récapitulatif, simulation de paiement réussi/échoué, activation locale, reçu, historique, gestion et annulation du renouvellement. Le mode paiement est entièrement simulé : aucun opérateur ni débit réel n’est connecté. Les droits Premium sont conservés jusqu’à la date d’expiration, y compris après annulation du renouvellement.
-- Création d’une déclaration : destinataire, numéro, modèle (message simple, animation ou vidéo préconçue), message et écran brouillon.
+- Lot 3 — déclarations (parcours local) : saisie et validation du destinataire/numéro, choix du mode anonyme ou prénom révélé, modèles message/animation/vidéo, aperçu avant partage, création de plusieurs brouillons, modification et suppression, ouverture d’un message prérempli dans WhatsApp ou SMS.
 - Écrans Premium My Invitation, My Surprise et CRUSH Coach avec formulaires et interactions locales.
 - Interface FR / EN pour les libellés principaux.
 
