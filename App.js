@@ -10,7 +10,32 @@ const uiFrench = {
  'Confirm your phone number.':'Confirmez votre numéro.','Test code: 246810':'Code de test : 246810',
  'This temporary code is only for testing on this device. It is not a real SMS.':'Ce code temporaire sert uniquement à tester le parcours sur cet appareil. Il ne s’agit pas d’un SMS réel.',
  '6-digit code':'Code à 6 chiffres','Verify my number →':'Vérifier mon numéro →','Edit my information':'Modifier mes informations',
- 'Who makes your heart beat?':'Qui fait battre votre cœur ?','TAP TO GET STARTED':'TOUCHEZ POUR COMMENCER'
+ 'Who makes your heart beat?':'Qui fait battre votre cœur ?','TAP TO GET STARTED':'TOUCHEZ POUR COMMENCER',
+ 'Skip':'Passer','Continue':'Continuer','Back':'Retour','Save':'Enregistrer','Cancel':'Annuler','Done':'Terminer',
+ 'First name':'Prénom','Phone number':'Numéro de téléphone','Password':'Mot de passe','Your first name':'Votre prénom',
+ 'Phone (optional)':'Téléphone (facultatif)','Preferred date and time':'Date et heure souhaitées','Location or activity':'Lieu ou activité',
+ 'A personal note to include':'Petit mot à joindre','Your declaration coach.':'Votre coach en déclaration.',
+ 'Gentle and sincere':'Doux et sincère','Romantic':'Romantique','Simple and natural':'Simple et naturel','Bold but respectful':'Audacieux mais respectueux',
+ 'Choose a plan':'Choisir une formule','Review your selection':'Vérifiez votre choix','Payment':'Paiement',
+ 'Payment confirmed':'Paiement confirmé','Payment failed':'Paiement non abouti','Receipt':'Reçu','Duration':'Durée',
+ 'No subscription found':'Aucun abonnement enregistré','No test payments recorded.':'Aucun paiement de test enregistré.',
+ 'View receipt →':'Voir le reçu →','Try again →':'Réessayer →','Manage my plan':'Gérer ma formule',
+ 'Paid (simulation)':'Payé (simulation)','Cancelled':'Annulé','Expired':'Expiré','Active':'Actif',
+ 'Test receipt':'Reçu de test','Test mode: no real charge will be made.':'Mode test : aucun débit réel ne sera effectué.',
+ 'New declaration':'Nouvelle déclaration','Declarations':'Déclarations','Notifications':'Notifications','Profile':'Profil',
+ 'Settings':'Paramètres','Drafts':'Brouillons','Reply':'Répondre','Interest':'Intérêt','Guess':'Deviner',
+ 'Reveal':'Révéler','Ignored':'Ignorée','Chat':'Discussion','Your guess':'Votre hypothèse','Your reply':'Votre réponse',
+ 'Send my guess →':'Envoyer mon hypothèse →','Send my reply →':'Envoyer ma réponse →',
+ 'Back to the declaration':'Retour à la déclaration','Your message':'Votre message','Write your message…':'Écrivez votre message…',
+ 'Someone is thinking of you…':'Une personne pense à vous…','Name revealed':'Prénom révélé',
+ 'Pre-designed video':'Vidéo préconçue','A personalized message.':'Un texte personnalisé.',
+ 'Preview':'Aperçu','Create a declaration →':'Créer une déclaration →','Save changes →':'Enregistrer les modifications →',
+ 'My profile':'Mon profil','Personal information':'Informations personnelles','Active subscription':'Abonnement actif',
+ 'Payment history':'Historique des paiements','Notification preferences':'Préférences de notifications',
+ 'Privacy':'Confidentialité','About':'À propos','Log out':'Se déconnecter',
+ 'Your preferences':'Vos préférences','Your data':'Vos données','No replies yet':'Aucune réponse pour le moment',
+ 'No drafts yet':'Aucun brouillon pour le moment','No changes were made':'Aucun changement effectué',
+ 'From':'Dès','week':'semaine','month':'mois','year':'an'
 };
 const uiEnglish = {
 'Qui fait battre votre cœur ?':'Who makes your heart beat?',
@@ -143,7 +168,14 @@ const uiEnglish = {
 };
 let currentAppLanguage='fr';
 const translateNode=(node)=>{
- if(typeof node==='string') return currentAppLanguage==='en'?(uiEnglish[node]||node):(uiFrench[node]||node);
+ if(typeof node==='string'){
+  if(currentAppLanguage==='en') return uiEnglish[node]||node;
+  let value=uiFrench[node]||node;
+  for(const [source,target] of Object.entries(uiFrench)){
+   if(source.length>3&&value!==target&&value.includes(source)) value=value.split(source).join(target);
+  }
+  return value;
+ }
  if(Array.isArray(node)) return node.map(translateNode);
  return node;
 };
