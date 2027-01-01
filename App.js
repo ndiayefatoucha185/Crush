@@ -4,6 +4,14 @@ import {StatusBar} from 'expo-status-bar';
 import {View, Text as NativeText, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform, BackHandler, StyleSheet, Linking} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 
+const uiFrench = {
+ 'HOW IT WORKS':'COMMENT ÇA MARCHE','PRIVACY':'CONFIDENTIALITÉ','DURATION':'DURÉE','SUMMARY':'RÉCAPITULATIF',
+ 'Weekly':'Hebdomadaire','Monthly':'Mensuel','Yearly':'Annuel',
+ 'Confirm your phone number.':'Confirmez votre numéro.','Test code: 246810':'Code de test : 246810',
+ 'This temporary code is only for testing on this device. It is not a real SMS.':'Ce code temporaire sert uniquement à tester le parcours sur cet appareil. Il ne s’agit pas d’un SMS réel.',
+ '6-digit code':'Code à 6 chiffres','Verify my number →':'Vérifier mon numéro →','Edit my information':'Modifier mes informations',
+ 'Who makes your heart beat?':'Qui fait battre votre cœur ?','TAP TO GET STARTED':'TOUCHEZ POUR COMMENCER'
+};
 const uiEnglish = {
 'Qui fait battre votre cœur ?':'Who makes your heart beat?',
 'T O U C H E Z   P O U R   C O M M E N C E R':'TAP TO GET STARTED',
@@ -135,7 +143,7 @@ const uiEnglish = {
 };
 let currentAppLanguage='fr';
 const translateNode=(node)=>{
- if(typeof node==='string') return currentAppLanguage==='en'?(uiEnglish[node]||node):node;
+ if(typeof node==='string') return currentAppLanguage==='en'?(uiEnglish[node]||node):(uiFrench[node]||node);
  if(Array.isArray(node)) return node.map(translateNode);
  return node;
 };
