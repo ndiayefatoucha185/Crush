@@ -133,12 +133,13 @@ const uiEnglish = {
 'Découvrir Premium →':'Explore Premium →',
 'Anonymat':'Anonymity','Aucun brouillon pour le moment':'No drafts yet'
 };
+let currentAppLanguage='fr';
 const translateNode=(node)=>{
- if(typeof node==='string') return uiEnglish[node]||node;
+ if(typeof node==='string') return currentAppLanguage==='en'?(uiEnglish[node]||node):node;
  if(Array.isArray(node)) return node.map(translateNode);
  return node;
 };
-function Text(props){let children=translateNode(props.children);if(typeof children==='string'&&/déclaration\(s\) préparée\(s\)/.test(children))children=children.replace('déclaration(s) préparée(s)','prepared declaration(s)');return <NativeText {...props}>{children}</NativeText>;}
+function Text(props){let children=translateNode(props.children);if(currentAppLanguage==='en'&&typeof children==='string'&&/déclaration\\(s\\) préparée\\(s\\)/.test(children))children=children.replace('déclaration(s) préparée(s)','prepared declaration(s)');return <NativeText {...props}>{children}</NativeText>;}
 
 const GOLD='#D9B96E', BG='#09090B', PANEL='#171518', BORDEAUX='#4A1025', MUTED='#B9B1B4', WHITE='#F8F1F2';
 const copy={
@@ -154,6 +155,7 @@ export default function App(){
  const [invRecipient,setInvRecipient]=useState(''),[invPhone,setInvPhone]=useState(''),[invDate,setInvDate]=useState(''),[invPlace,setInvPlace]=useState(''),[invMessage,setInvMessage]=useState('');
  const [surRecipient,setSurRecipient]=useState(''),[surPhone,setSurPhone]=useState(''),[surType,setSurType]=useState(''),[surBudget,setSurBudget]=useState(''),[surMessage,setSurMessage]=useState('');
  const [profileName,setProfileName]=useState(''),[profilePhone,setProfilePhone]=useState(''),[notificationPrefs,setNotificationPrefs]=useState({responses:true,updates:true,offers:false}),[defaultAnonymous,setDefaultAnonymous]=useState(true);
+ currentAppLanguage=lang;
  const t=copy[lang];
  const prices={Standard:{Weekly:500,Monthly:1500,Yearly:10000},Premium:{Weekly:1000,Monthly:3000,Yearly:20000}};
  const selectedPrice=prices[tier][durationChoice];
