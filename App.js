@@ -79,14 +79,65 @@ const uiEnglish = {
 'Aucun abonnement enregistré':'No subscription found','Choisissez une formule pour continuer.':'Choose a plan to continue.',
 'Aucun paiement de test enregistré.':'No test payments recorded.','Voir le reçu →':'View receipt →',
 'CRUSH · Reçu de test':'CRUSH · Test receipt','Document de démonstration — ne constitue pas une preuve de paiement réel.':'Demo document — not proof of an actual payment.',
-'Aucun reçu disponible.':'No receipt available.','Anonymat':'Anonymity','Aucun brouillon pour le moment':'No drafts yet'
+'Aucun reçu disponible.':'No receipt available.','Français':'French','Prénom':'First name','Téléphone (facultatif)':'Phone (optional)',
+'Vérifiez votre choix':'Review your selection','DURÉE':'DURATION','RÉCAPITULATIF':'SUMMARY',
+'Le paiement sera simulé pour les tests ; aucun débit réel ne sera effectué.':'Payment will be simulated for testing; no real charge will be made.',
+'Simuler un paiement réussi →':'Simulate successful payment →','Payé (simulation)':'Paid (simulation)',
+'PAIEMENT CONFIRMÉ':'PAYMENT CONFIRMED','Votre formule est activée.':'Your plan is now active.',
+'La transaction a échoué.':'The transaction failed.','Aucun changement effectué':'No changes were made.',
+'Votre formule précédente reste inchangée. Vous pouvez réessayer ou revenir à l’accueil.':'Your previous plan remains unchanged. You can try again or return home.',
+'Réessayer →':'Try again →','Gérer ma formule':'Manage my plan','Annulé':'Cancelled','Expiré':'Expired',
+'Renouvellement annulé en mode test. Les droits restent actifs jusqu’à la date de fin.':'Renewal cancelled in test mode. Access remains active until the end date.',
+'Retour à mon abonnement':'Back to my subscription','REÇU':'RECEIPT','NOUVELLE DÉCLARATION':'NEW DECLARATION',
+'Modifier votre déclaration':'Edit your declaration','Vidéo préconçue':'Pre-designed video','Un texte personnalisé.':'A personalized message.',
+'Un modèle animé préconçu (aperçu visuel à connecter).':'A pre-designed animated template (visual preview to be connected).',
+'Un modèle vidéo préconçu (lecture à connecter).':'A pre-designed video template (playback to be connected).',
+'Écrivez ce que vous ressentez…':'Write how you feel…','Prévisualiser ma déclaration →':'Preview my declaration →',
+'APERÇU':'PREVIEW','Votre déclaration avant partage':'Your declaration before sharing',
+'Une personne pense à vous…':'Someone is thinking of you…','Prénom révélé':'Name revealed',
+'MES DÉCLARATIONS':'MY DECLARATIONS','Prévisualiser':'Preview','Tester l’expérience destinataire →':'Test the recipient experience →',
+'Créer une déclaration →':'Create a declaration →','♡  Je suis intéressé(e)':'♡  I’m interested',
+'✧  Deviner qui m’a écrit':'✧  Guess who wrote to me','Révéler son identité':'Reveal their identity',
+'Répondre au message':'Reply to the message','Démarrer une discussion':'Start a conversation',
+'Ignorer cette déclaration':'Ignore this declaration','Qui pourrait vous avoir écrit ?':'Who might have written to you?',
+'Votre hypothèse':'Your guess','Prénom de la personne':'Person’s first name','Envoyer mon hypothèse →':'Send my guess →',
+'Saisissez un prénom.':'Enter a first name.','Retour à la déclaration':'Back to the declaration',
+'RÉPONDRE':'REPLY','Votre réponse':'Your reply','Écrivez votre message…':'Write your message…',
+'Envoyer ma réponse →':'Send my reply →','Écrivez un message avant de continuer.':'Write a message before continuing.',
+'Votre réaction a été prise en compte.':'Your response has been recorded.',
+'Date et heure souhaitées':'Preferred date and time','Lieu ou activité':'Location or activity',
+'Ex. café au bord de la mer':'E.g. coffee by the sea','Ça te dirait de…':'Would you like to…',
+'Préparez une attention.':'Plan a thoughtful surprise.','Ex. bouquet, dîner, lettre, sortie':'E.g. flowers, dinner, a letter, an outing',
+'Petit mot à joindre':'A personal note to include','Indiquez le destinataire et votre idée de surprise.':'Enter the recipient and your surprise idea.',
+'Votre coach en déclaration.':'Your declaration coach.','Doux et sincère':'Gentle and sincere',
+'Nous avons déjà appris à nous connaître, et j’aimerais voir si notre lien peut évoluer.':'We have got to know each other, and I would like to see if our connection could grow.',
+'J’ai parfois du mal à trouver les mots, mais j’aimerais faire un pas vers toi.':'I sometimes struggle to find the words, but I would like to take a step towards you.',
+'J’aimerais passer un moment avec toi et apprendre à mieux te connaître.':'I would love to spend time with you and get to know you better.',
+'Je ressens une attirance sincère et j’aimerais te le faire savoir avec délicatesse.':'I feel a genuine attraction to you and wanted to let you know gently.',
+'Depuis quelque temps, tu occupes une place particulière dans mes pensées. ':'Lately, you have held a special place in my thoughts. ',
+'Je serais heureux(se) de découvrir ce que nous pourrions construire, à ton rythme.':'I would be happy to discover what we could build, at your own pace.',
+'Je préfère être honnête avec toi : tu m’attires et j’aimerais te proposer qu’on se découvre davantage. ':'I would rather be honest: I am attracted to you and would like us to get to know each other better. ',
+'Bien sûr, seulement si tu en as envie.':'Of course, only if you would like that.',
+'J’aimerais te partager quelque chose avec sincérité. ':'I would like to share something with you sincerely. ',
+'Je ne veux rien précipiter, mais j’aimerais apprendre à mieux te connaître, si tu le souhaites.':'I do not want to rush anything, but I would like to get to know you better, if you wish.',
+'Votre proposition est prête. Vous pouvez la modifier avant de créer votre déclaration.':'Your suggestion is ready. You can edit it before creating your declaration.',
+'Régénérer / modifier le ton':'Regenerate / change the tone','Votre préparation est enregistrée.':'Your preparation has been saved.',
+'Deux façons de déclarer.':'Two ways to express your feelings.',
+'Déclarations anonymes avec textes, animations et vidéos préconçues.':'Anonymous declarations with text, animations and pre-designed videos.',
+'Messages anonymes · modèles · animations · vidéos':'Anonymous messages · templates · animations · videos',
+'Consulter les transactions et reçus de test':'View test transactions and receipts',
+'Choisir les notifications à afficher':'Choose which notifications to display',
+'Gérer l’anonymat par défaut de vos déclarations':'Manage the default anonymity setting for your declarations',
+'Cette fonctionnalité est réservée à Premium.':'This feature is available with Premium only.',
+'Découvrir Premium →':'Explore Premium →',
+'Anonymat':'Anonymity','Aucun brouillon pour le moment':'No drafts yet'
 };
 const translateNode=(node)=>{
  if(typeof node==='string') return uiEnglish[node]||node;
  if(Array.isArray(node)) return node.map(translateNode);
  return node;
 };
-function Text(props){return <NativeText {...props}>{translateNode(props.children)}</NativeText>;}
+function Text(props){let children=translateNode(props.children);if(typeof children==='string'&&/déclaration\(s\) préparée\(s\)/.test(children))children=children.replace('déclaration(s) préparée(s)','prepared declaration(s)');return <NativeText {...props}>{children}</NativeText>;}
 
 const GOLD='#D9B96E', BG='#09090B', PANEL='#171518', BORDEAUX='#4A1025', MUTED='#B9B1B4', WHITE='#F8F1F2';
 const copy={
