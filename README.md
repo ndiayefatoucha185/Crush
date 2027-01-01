@@ -35,6 +35,7 @@ npx expo start --clear
 - Lot 4 — espace destinataire de démonstration : aperçu d’une déclaration, choix entre intérêt, devinette, révélation, réponse, discussion ou ignorance ; réponses consultables dans l’onglet Notifications. L’accès se teste depuis un brouillon via « Tester l’expérience destinataire ».
 - Interface FR / EN pour les libellés principaux.
 - Lot 6 — profil et paramètres : modification locale du prénom et du numéro, bascule FR/EN depuis le profil, préférences locales de notifications (réactions, informations du compte, offres), réglage de l’anonymat par défaut des nouvelles déclarations et écran À propos. Le centre de notifications respecte le réglage d’affichage des réactions.
+- Correctif Lot 6 — traduction anglaise étendue aux textes des écrans, formulaires, messages, déclarations, abonnements, paiements, fonctionnalités Premium, paramètres et notifications. Les textes dynamiques des composants texte passent également par la table de traduction.
 
 ## État et limites honnêtes
 
