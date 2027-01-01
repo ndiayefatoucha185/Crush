@@ -1,7 +1,92 @@
 import React, {useState, useEffect} from 'react';
 import {StatusBar} from 'expo-status-bar';
-import {View, Text, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform, BackHandler, StyleSheet, Linking} from 'react-native';
+import {View, Text as NativeText, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform, BackHandler, StyleSheet, Linking} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
+
+const uiEnglish = {
+'Qui fait battre votre cœur ?':'Who makes your heart beat?',
+'T O U C H E Z   P O U R   C O M M E N C E R':'TAP TO GET STARTED',
+'COMMENT ÇA MARCHE':'HOW IT WORKS','CONFIDENTIALITÉ':'PRIVACY',
+'◎ Anonymat possible pour chaque déclaration':'◎ Anonymous mode available for every declaration',
+'◷ Vous choisissez le moment de la révélation':'◷ You choose when to reveal your identity',
+'◇ Discussion uniquement avec consentement mutuel':'◇ Chat only with mutual consent',
+'Commencer →':'Get started →','Standard · 10 déclarations · 1 500 FCFA / mois':'Standard · 10 declarations · 1,500 FCFA / month',
+'OUTILS PREMIUM':'PREMIUM TOOLS','♡  Déclarations':'♡  Declarations','♧  Notifications':'♧  Notifications','♙  Profil':'♙  Profile',
+'Paramètres':'Settings','Choisissez les catégories que vous souhaitez voir dans votre centre de notifications.':'Choose which types of notifications you want to see in your notification centre.',
+'Ces préférences sont appliquées localement et ne pilotent pas encore de notifications push.':'These preferences are stored locally and do not yet control push notifications.',
+'Vos données':'Your data','CRUSH · Version de démonstration':'CRUSH · Demo version',
+'Débloquez toutes les possibilités CRUSH':'Unlock everything CRUSH has to offer',
+'Mon profil':'My profile','Informations personnelles · ':'Personal information · ',
+'Abonnement actif':'Active subscription','Aucun abonnement actif':'No active subscription',
+'Historique des paiements':'Payment history','Consulter les transactions et reçus de test':'View test transactions and receipts',
+'Langue · Français':'Language · French','Langue · English':'Language · English','Changer la langue de l’application':'Change the app language',
+'Préférences de notifications':'Notification preferences','Choisir les notifications à afficher':'Choose which notifications to display',
+'Confidentialité':'Privacy','Gérer l’anonymat par défaut de vos déclarations':'Manage the default anonymity setting for your declarations',
+'À propos de CRUSH':'About CRUSH','Version et informations sur l’application':'App version and information',
+'Se déconnecter':'Log out','Mes informations personnelles':'My personal information','Votre prénom':'Your first name',
+'Enregistrer les modifications →':'Save changes →','Vérifiez le prénom et le numéro (8 à 15 chiffres).':'Check your first name and phone number (8 to 15 digits).',
+'Ce numéro est déjà utilisé par un autre compte local.':'This number is already used by another local account.',
+'Profil mis à jour sur cet appareil.':'Profile updated on this device.','Annuler':'Cancel',
+'PARAMÈTRES':'SETTINGS','Préférences de notifications':'Notification preferences',
+'Réactions aux déclarations':'Declaration reactions','Intérêt, réponses, devinettes et révélations':'Interest, replies, guesses and reveals',
+'Informations du compte':'Account information','Abonnement et activité du compte':'Subscription and account activity',
+'Actualités et offres CRUSH':'CRUSH news and offers','Nouveautés et offres promotionnelles':'News and special offers',
+'Terminer':'Done','CONFIDENTIALITÉ':'PRIVACY','Vos préférences':'Your preferences',
+'☑  Anonymat activé par défaut':'☑  Anonymous by default','□  Anonymat activé par défaut':'□  Anonymous by default',
+'Les nouvelles déclarations commenceront en mode anonyme. Vous pourrez modifier ce choix individuellement avant chaque partage.':'New declarations will start anonymously. You can change this setting individually before sharing each one.',
+'Enregistrer':'Save','À PROPOS':'ABOUT','Une expérience pour exprimer vos sentiments avec élégance, choisir votre niveau d’anonymat et découvrir les réactions de votre crush.':'An elegant way to express your feelings, choose your level of anonymity and discover your crush’s reactions.',
+'Application en cours de développement · Les comptes, paramètres et notifications sont encore locaux. Les services en ligne seront connectés ultérieurement.':'App under development · Accounts, settings and notifications are currently stored locally. Online services will be connected later.',
+'Retour au profil':'Back to profile','Aucune réponse pour le moment':'No replies yet',
+'Les réactions reçues à vos déclarations apparaîtront ici.':'Reactions to your declarations will appear here.',
+'Notifications désactivées':'Notifications are disabled','Activez les réactions dans les préférences pour les afficher.':'Enable reactions in your preferences to display them.',
+'Réponse':'Reply','Intérêt':'Interest','Deviner':'Guess','Révélation':'Reveal','Ignorée':'Ignored','Discussion':'Chat',
+'Une action a été enregistrée sur votre déclaration.':'An action was recorded on your declaration.',
+'＋ Nouvelle déclaration':'＋ New declaration','Créer une déclaration romantique':'Create a romantic declaration',
+'Brouillons':'Drafts','Aucun brouillon pour le moment':'No drafts yet',
+'Vos déclarations préparées apparaîtront ici.':'Your saved declarations will appear here.',
+'Comment souhaitez-vous réagir ?':'How would you like to respond?',
+'Mode démonstration : les réponses sont enregistrées localement sur cet appareil.':'Demo mode: responses are saved locally on this device.',
+'Vous pouvez proposer un prénom. Votre réponse sera enregistrée dans cette démonstration.':'You can suggest a first name. Your response will be saved in this demo.',
+'Écrivez une réponse. Dans la version connectée, elle sera transmise à l’expéditeur via CRUSH.':'Write a reply. In the connected version, it will be sent to the sender through CRUSH.',
+'♡  Réponse enregistrée':'♡  Reply saved','Le ton de votre message':'Your message tone',
+'PROPOSITION DU COACH':'COACH SUGGESTION',
+'Coach local de démonstration : les propositions sont générées dans l’application, sans IA distante.':'Local demo coach: suggestions are generated in the app without a remote AI service.',
+'Code de test : 246810':'Test code: 246810','VÉRIFICATION':'VERIFICATION','Confirmez votre numéro.':'Confirm your phone number.',
+'Un code de vérification est nécessaire pour valider votre inscription. En mode test local, utilisez le code affiché ci-dessous.':'A verification code is required to confirm your registration. In local test mode, use the code shown below.',
+'Ce code temporaire sert uniquement à tester le parcours sur cet appareil. Il ne s’agit pas d’un SMS réel.':'This temporary code is only for testing on this device. It is not a real SMS.',
+'Code à 6 chiffres':'6-digit code','Vérifier mon numéro →':'Verify my number →',
+'Code incorrect. Saisissez le code de test affiché.':'Incorrect code. Enter the test code shown.',
+'Inscription expirée. Recommencez.':'Registration expired. Please start again.',
+'Numéro validé sur cet appareil. Choisissez votre formule.':'Number verified on this device. Choose your plan.',
+'Modifier mes informations':'Edit my information','RÉCUPÉRATION':'RECOVERY','Mot de passe oublié ?':'Forgot password?',
+'La récupération sécurisée par SMS sera activée avec le service d’authentification. En attendant, aucun changement de mot de passe ne sera effectué depuis cet écran.':'Secure SMS recovery will be enabled with the authentication service. For now, your password cannot be changed from this screen.',
+'Mode test : utilise le compte créé sur cet appareil. Si tu as perdu son mot de passe, crée un nouveau compte de test après avoir réinitialisé l’application.':'Test mode: use the account created on this device. If you lost its password, create a new test account after resetting the app.',
+'Retour à la connexion':'Back to login','BONSOIR':'GOOD EVENING','NOUVELLE DÉCLARATION':'NEW DECLARATION',
+'Choisir une formule':'Choose a plan','Dès 500 FCFA':'From 500 FCFA','Dès 1 000 FCFA':'From 1,000 FCFA',
+'Proposer un rendez-vous à votre crush':'Invite your crush on a date','Imaginer une surprise ou un cadeau':'Plan a surprise or a gift',
+'Obtenir des conseils pour votre déclaration':'Get advice for your declaration','Commencer →':'Get started →',
+'Cette fonctionnalité est réservée à Premium.':'This feature is available with Premium only.',
+'Déclaration enregistrée dans vos brouillons.':'Declaration saved to drafts.',
+'Renseignez le prénom, un numéro valide et votre message.':'Enter a first name, a valid phone number and your message.',
+'Vous êtes déconnecté.':'You have been logged out.',
+'Invitation enregistrée. Vous pouvez maintenant la partager.':'Invitation saved. You can now share it.',
+'Surprise enregistrée. Vous pouvez maintenant la partager.':'Surprise saved. You can now share it.',
+'Impossible d’ouvrir WhatsApp sur cet appareil.':'Unable to open WhatsApp on this device.',
+'Votre réponse a été enregistrée dans cette démonstration locale.':'Your response was saved in this local demo.',
+'Impossible d’ouvrir cette application sur cet appareil.':'Unable to open this app on this device.',
+'Mode test : aucun débit réel ne sera effectué.':'Test mode: no real charge will be made.',
+'Confirmation enregistrée localement pour les tests. Aucun paiement réel n’a été traité.':'Confirmation saved locally for testing. No real payment was processed.',
+'Aucun abonnement enregistré':'No subscription found','Choisissez une formule pour continuer.':'Choose a plan to continue.',
+'Aucun paiement de test enregistré.':'No test payments recorded.','Voir le reçu →':'View receipt →',
+'CRUSH · Reçu de test':'CRUSH · Test receipt','Document de démonstration — ne constitue pas une preuve de paiement réel.':'Demo document — not proof of an actual payment.',
+'Aucun reçu disponible.':'No receipt available.','Anonymat':'Anonymity','Aucun brouillon pour le moment':'No drafts yet'
+};
+const translateNode=(node)=>{
+ if(typeof node==='string') return uiEnglish[node]||node;
+ if(Array.isArray(node)) return node.map(translateNode);
+ return node;
+};
+function Text(props){return <NativeText {...props}>{translateNode(props.children)}</NativeText>;}
 
 const GOLD='#D9B96E', BG='#09090B', PANEL='#171518', BORDEAUX='#4A1025', MUTED='#B9B1B4', WHITE='#F8F1F2';
 const copy={
